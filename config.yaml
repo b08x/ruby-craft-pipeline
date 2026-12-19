@@ -1,0 +1,13 @@
+# Disables inherited MCP toolsets so narrow roles (especially reviewer) cannot
+# regain write or network tools from the parent session, and externalizes the
+# roster to teammates.yaml.
+delegation:
+  inherit_mcp_toolsets: false
+
+plugins:
+  enabled:
+    - hermes-teammates
+  entries:
+    hermes-teammates:
+      settings:
+        roster_file: teammates.yaml

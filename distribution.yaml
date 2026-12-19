@@ -1,0 +1,20 @@
+name: ruby-craft-profile
+version: 0.1.0
+description: "Hermes Agent profile for idiomatic Ruby 3.x+ applications with Implementer, Cleaner, Hardener, and Reviewer teammates"
+hermes_requires: ">=0.21.4"
+author: "b08x"
+license: "MIT"
+
+env_requires:
+- name: OPENAI_API_KEY
+  description: "Model provider API key (or configure your preferred provider in .env)"
+  required: false
+  default: ""
+
+distribution_owned:
+- distribution.yaml
+- SOUL.md
+- teammates.yaml
+- skills/
+- references/
+- scripts/
