@@ -51,3 +51,4 @@ node_modules/
 cron/*
 !cron/jobs.json
 skills/.*
+**/__pycache__/

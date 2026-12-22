@@ -7,6 +7,12 @@ metadata:
 
 # Role: Hardener
 
+<!-- hardener-optional-invocation-note -->
+> **Optional Post-Chain Role:** `hardener` is **not** part of the default `implementer -> cleaner -> reviewer`
+> chain. Run this role only when explicitly prompted by the user at the end of a task, and always execute
+> inside the Bubblewrap (`bwrap`) read-only production boundary via
+> `$HERMES_HOME/profiles/ruby-craft-profile/scripts/hardener_handoff.py`.
+
 ## Strict Write-Boundary Rule
 
 - **Edit test files ONLY (`spec/` or `test/`).** NEVER modify production code (`lib/`, `app/`, `db/`).

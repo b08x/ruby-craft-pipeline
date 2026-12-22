@@ -10,4 +10,4 @@ plugins:
   entries:
     hermes-teammates:
       settings:
-        roster_file: teammates.yaml
+        roster_file: $HERMES_HOME/profiles/ruby-craft-profile/teammates.yaml
