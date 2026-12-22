@@ -1,5 +1,5 @@
 name: ruby-craft-profile
-version: 0.2.0
+version: 0.3.0
 description: "Hermes Agent profile for idiomatic Ruby 3.x+ applications with Implementer, Cleaner, Reviewer, and optional Hardener teammates"
 hermes_requires: ">=0.21.4"
 author: "b08x"
