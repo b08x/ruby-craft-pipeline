@@ -1,0 +1,91 @@
+{
+  "stage": "interview",
+  "title": "Design-Pattern-First Ruby Craft Workflow",
+  "goalSlug": "design-pattern-first-workflow",
+  "questions": [
+    {
+      "id": "default_workflow",
+      "prompt": "What should the default execution flow be when implementing a Ruby feature?",
+      "description": "Currently SOUL.md chains implementer -> cleaner -> reviewer automatically via teammate_chain.",
+      "answerMode": "single-custom",
+      "recommendedAnswer": "Run implementer alone by default (via teammate_assign), and keep cleaner, hardener, and reviewer as optional on-demand subagent tasks.",
+      "recommendedOptionIds": ["implementer_only"],
+      "options": [
+        {
+          "id": "implementer_only",
+          "label": "Implementer only by default; cleaner, hardener, and reviewer are all optional on-demand tasks"
+        },
+        {
+          "id": "orchestrator_plus_implementer",
+          "label": "Orchestrator selects patterns in brief, runs implementer, and offers optional cleaner/hardener/reviewer at the end"
+        },
+        {
+          "id": "configurable_chain",
+          "label": "Implementer by default, with a shorthand to opt into a full chain when requested"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "pattern_loading",
+      "prompt": "How should agents use references/Design_Patterns/ without overloading the context window?",
+      "description": "references/Design_Patterns/ has 15 pattern guides (~1,692 lines) and references/design_patterns_in_ruby/ has full code examples.",
+      "answerMode": "single-custom",
+      "recommendedAnswer": "Create a compact pattern index skill (problem -> pattern -> file path) so implementer loads only the 1-2 matching pattern files on demand, and never auto-loads full example trees.",
+      "recommendedOptionIds": ["index_plus_lazy_load"],
+      "options": [
+        {
+          "id": "index_plus_lazy_load",
+          "label": "Compact pattern-selection index skill + lazy-load only 1-2 matching Design_Patterns/*.md files"
+        },
+        {
+          "id": "orchestrator_picks_patterns",
+          "label": "Orchestrator picks 1-2 patterns during task scoping and passes their file paths in the implementer brief"
+        },
+        {
+          "id": "curated_cheatsheet",
+          "label": "Distill a single concise Ruby design-pattern cheatsheet and keep references/Design_Patterns/ strictly opt-in"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "example_tree_handling",
+      "prompt": "How should references/design_patterns_in_ruby/ be handled?",
+      "description": "references/design_patterns_in_ruby/ contains multi-file Ruby example directories alongside the concise Design_Patterns/*.md guides.",
+      "answerMode": "single-custom",
+      "recommendedAnswer": "Keep references/design_patterns_in_ruby/ out of default teammate instructions (opt-in reference only) so agents never bulk-read example directories.",
+      "recommendedOptionIds": ["keep_opt_in_only"],
+      "options": [
+        {
+          "id": "keep_opt_in_only",
+          "label": "Keep it in the repo as opt-in/manual reference only; never reference it in default instructions"
+        },
+        {
+          "id": "exclude_from_distribution",
+          "label": "Keep it for local reference or remove it from distribution_owned so profile installs stay lean"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "optional_roles_invocation",
+      "prompt": "When cleaner, hardener, or reviewer ARE invoked, should their existing gates stay as-is?",
+      "description": "cleaner enforces Sandi Metz + RuboCop Metrics; hardener enforces Mutant + bwrap write boundary + StandardRB; reviewer is read-only.",
+      "answerMode": "single-custom",
+      "recommendedAnswer": "Keep their existing strict gates and bwrap boundary intact when explicitly invoked, since making them optional removes the unwanted toil.",
+      "recommendedOptionIds": ["keep_strict_when_invoked"],
+      "options": [
+        {
+          "id": "keep_strict_when_invoked",
+          "label": "Keep existing strict gates (Sandi Metz, Mutant+bwrap, read-only reviewer) when explicitly invoked"
+        },
+        {
+          "id": "lighten_cleaner_rules",
+          "label": "Keep hardener/reviewer strict, but lighten cleaner to focus on pattern alignment rather than strict Sandi Metz line/arg counts"
+        }
+      ],
+      "required": true
+    }
+  ]
+}
