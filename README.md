@@ -1,6 +1,6 @@
 # ruby-craft-profile
 
-Hermes Agent profile distribution (`v0.2.0`) configuring a design-pattern-first Ruby 3.x+ engineering roster via `hermes-teammates` and the Hermes Kanban board, with optional on-demand `cleaner`, `hardener`, and `reviewer` passes.
+Hermes Agent profile distribution (`v0.3.0`) configuring a design-pattern-first Ruby 3.x+ engineering roster via `hermes-teammates` and the Hermes Kanban board, with optional on-demand `cleaner`, `hardener`, and `reviewer` passes.
 
 ## Teammate Roster
 
@@ -15,7 +15,7 @@ See `$HERMES_HOME/profiles/ruby-craft-profile/SOUL.md` and `$HERMES_HOME/profile
 
 ## Install, Setup & Verification
 
-Run these steps once the repository is pushed and tagged (`git tag v0.2.0 && git push --tags`):
+Run these steps once the repository is pushed and tagged (`git tag v0.3.0 && git push --tags`):
 
 ```sh
 # 1. Install the profile distribution
