@@ -1,7 +1,13 @@
 # AGENTS.md — ruby-craft-profile
 
+<!-- optional-hardener-policy -->
+> **Optional Hardener Policy:** The default pipeline runs `implementer -> cleaner -> reviewer`.
+> Do **not** auto-dispatch `hardener`. Only invoke `hardener` at the end when explicitly prompted by the user,
+> and always enforce deterministic routing and the Bubblewrap (`bwrap`) write boundary via
+> `$HERMES_HOME/profiles/ruby-craft-profile/scripts/hardener_handoff.py`.
+
 This repository is **not application source code**. It is a Hermes agent profile
-distribution (`ruby-craft-profile` v0.1.0) that configures a four-teammate Ruby
+distribution (`ruby-craft-profile` v0.3.0) that configures a four-teammate Ruby
 engineering roster (`implementer`, `cleaner`, `hardener`, `reviewer`) via the
 `hermes-teammates` plugin and the Hermes Kanban board. Agents working in this
 repo are editing profile configuration, skills, references, and the Python
@@ -81,7 +87,7 @@ python3 scripts/hardener_handoff.py run --repo /path/to/target -- \
   bundle exec mutant --include lib --require my_app use MyApp::Orders
 ```
 
-Install the profile (once pushed and tagged, e.g. `git tag v0.1.0 && git push --tags`):
+Install the profile (once pushed and tagged, e.g. `git tag v0.3.0 && git push --tags`):
 
 ```sh
 hermes profile install github.com/b08x/ruby-craft-profile --alias
@@ -102,7 +108,7 @@ Pre-tag/runtime verification (from README.md):
 The orchestrator (you, when acting as the profile's orchestrator) coordinates
 the fixed roster through sequential Kanban phases:
 
-`implementer` → `cleaner` → `hardener` → `reviewer`
+`implementer` → `cleaner` → `reviewer` (plus optional `hardener` → `reviewer` when prompted)
 
 1. **Chain phases** with `teammate_chain` (1–8 linked cards). Each phase lands in
    the Kanban `Review` column; parent results flow automatically.

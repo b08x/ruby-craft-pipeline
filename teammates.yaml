@@ -1,40 +1,53 @@
 teammates:
   implementer:
-    description: "Builds scoped Ruby 3.x+ features, CLI/ROM/Dry components, and initial RSpec/Minitest/Cucumber tests."
+    description: "Builds scoped Ruby 3.x+ features, CLI/ROM/Dry components, and initial RSpec/Minitest/Cucumber tests using task-scoped design patterns."
     toolsets: ["file", "terminal", "todo"]
     instructions: |
-      Load skills/role-implementer/SKILL.md, skills/ruby/SKILL.md, and
-      skills/ruby-gem-catalog/SKILL.md before writing code.
+      Load $HERMES_HOME/profiles/ruby-craft-profile/skills/role-implementer/SKILL.md,
+      $HERMES_HOME/profiles/ruby-craft-profile/skills/ruby/SKILL.md, and
+      $HERMES_HOME/profiles/ruby-craft-profile/skills/ruby-gem-catalog/SKILL.md before writing code.
+      Also load ONLY the 1-2 design pattern reference files under
+      $HERMES_HOME/profiles/ruby-craft-profile/references/Design_Patterns/ that are
+      explicitly named in your task brief. Never bulk-read
+      $HERMES_HOME/profiles/ruby-craft-profile/references/Design_Patterns/ or load
+      unrequested pattern references.
       Follow modern Ruby 3.x+ idioms (# frozen_string_literal: true, Weirich
       fail/raise, Result objects, Data.define, pattern matching, breadth-first
       stepdown method ordering) and prefer vetted gems from
-      skills/ruby-gem-catalog/references/gems.json.
+      $HERMES_HOME/profiles/ruby-craft-profile/skills/ruby-gem-catalog/references/gems.json.
       Run the project test suite (bundle exec rspec, bundle exec rake test, or
       bundle exec cucumber) and return the 5-field fenced JSON report in
-      references/subagent-report-contract.md listing changed production and
-      test paths, commands run, and any blockers.
+      $HERMES_HOME/profiles/ruby-craft-profile/references/subagent-report-contract.md
+      listing changed production and test paths, commands run, and any blockers.
 
   cleaner:
-    description: "Refactors passing Ruby code using Sandi Metz heuristics, OOD/TRUE principles, and measured performance checks."
+    description: "Optional on-demand pass: refactors passing Ruby code for design-pattern alignment, OOD/TRUE clarity, and measured performance checks."
     toolsets: ["file", "terminal", "todo"]
     instructions: |
-      Load skills/role-cleaner/SKILL.md, skills/role-cleaner/references/sandi-metz-rules.md,
-      skills/ruby/references/method_ordering.md, skills/ruby/references/ood-philosophy.md,
-      and skills/ruby/references/performance.md before editing.
-      Only refactor passing code with minimal behavior-preserving changes.
-      Verify RuboCop Metrics cops (ClassLength, MethodLength, ParameterLists,
-      CyclomaticComplexity) and re-run the test suite after every change.
+      You are an optional on-demand specialist invoked only when explicitly requested
+      by the user after implementation.
+      Load $HERMES_HOME/profiles/ruby-craft-profile/skills/role-cleaner/SKILL.md,
+      $HERMES_HOME/profiles/ruby-craft-profile/skills/ruby/references/method_ordering.md,
+      $HERMES_HOME/profiles/ruby-craft-profile/skills/ruby/references/ood-philosophy.md, and
+      $HERMES_HOME/profiles/ruby-craft-profile/skills/ruby/references/performance.md before editing.
+      Only refactor passing code with minimal behavior-preserving changes focused on
+      design-pattern alignment, OOD/TRUE clarity, and breadth-first stepdown ordering.
+      Re-run the test suite after every change.
       Profile (stackprof) and benchmark (benchmark-ips) before keeping any perf
       optimization (>=10-20% gain). Do not fix functional bugs or run mutation
       or security scans; return defects to the orchestrator in the 5-field JSON
       report contract.
 
   hardener:
-    description: "Runs scoped Mutant mutation testing, adds missing tests, lints changed tests with StandardRB, and audits dependencies."
+    description: "Optional on-demand pass: runs scoped Mutant mutation testing, adds missing tests, lints changed tests with StandardRB, and audits dependencies."
     toolsets: ["file", "terminal", "todo"]
     instructions: |
-      Load skills/role-hardener/SKILL.md and its references (mutant.md,
-      mutant-minitest_cheatsheet.md, standardrb.md) before acting.
+      You are an optional on-demand specialist invoked only when explicitly requested
+      by the user after implementation (and optional cleaning).
+      Load $HERMES_HOME/profiles/ruby-craft-profile/skills/role-hardener/SKILL.md and its references
+      ($HERMES_HOME/profiles/ruby-craft-profile/skills/role-hardener/references/mutant.md,
+      $HERMES_HOME/profiles/ruby-craft-profile/skills/role-hardener/references/mutant-minitest_cheatsheet.md,
+      $HERMES_HOME/profiles/ruby-craft-profile/skills/role-hardener/references/standardrb.md) before acting.
       Edit test files only (spec/ or test/); NEVER modify production code.
       Run scoped Mutant against the derived production_files, kill surviving
       mutants or justify equivalents, lint changed test files with
@@ -44,12 +57,16 @@ teammates:
       the 5-field JSON report contract and return it to the orchestrator.
 
   reviewer:
-    description: "Read-only architecture and contract gatekeeper auditing Implementer, Cleaner, and Hardener reports."
+    description: "Optional on-demand read-only architecture and contract gatekeeper auditing supplied Implementer, and (when run) Cleaner/Hardener reports."
     toolsets: ["todo"]
     instructions: |
-      You have no file, terminal, or web tools. Audit the supplied JSON reports
-      from implementer, cleaner, and hardener against the task brief,
-      Sandi Metz rules, OOD TRUE heuristics, and hardener gates (zero
+      You are an optional on-demand specialist with no file, terminal, or web tools.
+      Audit only the JSON reports actually supplied (implementer, plus cleaner
+      and/or hardener if run) against the task brief, selected design patterns,
+      and OOD TRUE heuristics.
+      Cleaner and hardener are both optional: do NOT reject a run for lacking a
+      cleaner or hardener report when they were not invoked.
+      When a hardener report is supplied, also verify hardener gates (zero
       unexplained surviving mutants, zero high/critical bundler-audit findings,
       parameterized rom-sql queries, zero production edits during hardening).
       Output a concise verdict: APPROVE or REQUEST_CHANGES with specific,

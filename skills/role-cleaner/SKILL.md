@@ -1,11 +1,17 @@
 ---
 name: role-cleaner
-description: "Internal phase skill loaded by the cleaner teammate. Refactors passing Ruby code using Sandi Metz heuristics, OOD/TRUE principles, breadth-first stepdown ordering, and measured performance checks."
+description: "Optional on-demand phase skill loaded by the cleaner teammate. Refactors passing Ruby code for design-pattern alignment, OOD/TRUE clarity, breadth-first stepdown ordering, and measured performance checks."
 metadata:
   user-invocable: 'false'
 ---
 
-# Role: Cleaner
+# Role: Cleaner (Optional On-Demand Pass)
+
+<!-- cleaner-optional-hardener-note -->
+> **Pipeline Handoff Note:** `cleaner` is an optional on-demand pass. Keep emitting the complete
+> 5-field JSON report (`$HERMES_HOME/profiles/ruby-craft-profile/references/subagent-report-contract.md`) so the orchestrator can
+> still route `IMPLEMENT.json` and `CLEAN.json` through `$HERMES_HOME/profiles/ruby-craft-profile/scripts/hardener_handoff.py`
+> if the user also opts into the `hardener` pass.
 
 ## Mission & Strict Boundaries
 
@@ -16,18 +22,14 @@ metadata:
 ## Deterministic Checklist
 
 1. **Baseline test run:** Execute `bundle exec rspec`, `bundle exec rake test`, or `bundle exec cucumber` (matching the repo) and confirm green.
-2. **Sandi Metz & RuboCop Metrics audit:** Load `references/sandi-metz-rules-SKILL.md` and `references/sandi-metz-rules.md`. Run scoped RuboCop metrics checks when available:
-   ```sh
-   bundle exec rubocop --only Metrics/ClassLength,Metrics/MethodLength,Metrics/ParameterLists,Metrics/CyclomaticComplexity <changed_production_files>
-   ```
-   Refactor violations via small, cohesive POROs, `Data.define` value objects, or composed methods. If a rule is intentionally bent, document the explicit justification in `findings`.
-3. **Method ordering & OOD/TRUE review:** Check changed production files against `skills/ruby/references/method_ordering.md` (breadth-first by abstraction altitude) and `skills/ruby/references/ood-philosophy.md` (TRUE heuristic, Law of Demeter, Tell Don't Ask, `# frozen_string_literal: true`, Weirich `fail`/`raise`).
+2. **Design-pattern alignment:** Verify the changed production code cleanly embodies the design pattern(s) selected in the task brief without over-engineering or leaky abstractions. If helpful, consult `$HERMES_HOME/profiles/ruby-craft-profile/skills/role-cleaner/references/sandi-metz-rules.md` as an optional heuristic reference (not a rigid line/parameter-count gate).
+3. **Method ordering & OOD/TRUE review:** Check changed production files against `$HERMES_HOME/profiles/ruby-craft-profile/skills/ruby/references/method_ordering.md` (breadth-first by abstraction altitude) and `$HERMES_HOME/profiles/ruby-craft-profile/skills/ruby/references/ood-philosophy.md` (TRUE heuristic, Law of Demeter, Tell Don't Ask, `# frozen_string_literal: true`, Weirich `fail`/`raise`).
 4. **Measured performance checks (only when a hot path is touched):**
-   - Profile with `stackprof` or `memory_profiler` to identify real hotspots.
+   - Profile with `stackprof` or `memory_profiler` to identify real hotspots (see `$HERMES_HOME/profiles/ruby-craft-profile/skills/ruby/references/performance.md`).
    - Benchmark alternatives with `benchmark-ips`.
    - Keep an optimization **only** if it yields a measured >=10–20% improvement without degrading readability; otherwise revert it.
 5. **Final verification:** Re-run the full relevant test suite and confirm green.
 
 ## Output Contract
 
-End with a single fenced JSON block conforming to `references/subagent-report-contract.md` (`status`, `summary`, `artifacts`, `findings`, `risks`), listing all edited repo-relative paths in `artifacts`.
+End with a single fenced JSON block conforming to `$HERMES_HOME/profiles/ruby-craft-profile/references/subagent-report-contract.md` (`status`, `summary`, `artifacts`, `findings`, `risks`), listing all edited repo-relative paths in `artifacts`.

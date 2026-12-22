@@ -1,0 +1,79 @@
+{
+  "stage": "facts",
+  "title": "Design-Pattern-First Ruby Craft Workflow",
+  "goalSlug": "design-pattern-first-workflow",
+  "facts": [
+    {
+      "id": "fact-1",
+      "text": "SOUL.md defaults to running implementer alone via teammate_assign instead of automatically chaining implementer -> cleaner -> reviewer with teammate_chain.",
+      "accepted": false,
+      "removed": false,
+      "recommendedAutomatedVerification": true,
+      "automatedVerification": true
+    },
+    {
+      "id": "fact-2",
+      "text": "During task scoping, the orchestrator consults a compact pattern index, picks 1-2 relevant patterns, and passes only their exact $HERMES_HOME/profiles/ruby-craft-profile/references/Design_Patterns/ file paths in the implementer brief.",
+      "accepted": false,
+      "removed": false,
+      "recommendedAutomatedVerification": true,
+      "automatedVerification": true
+    },
+    {
+      "id": "fact-3",
+      "text": "A compact Ruby design pattern index maps problem forces to pattern names and exact references/Design_Patterns/*.md file paths so pattern selection never loads all 15 pattern files into context.",
+      "accepted": false,
+      "removed": false,
+      "recommendedAutomatedVerification": true,
+      "automatedVerification": true
+    },
+    {
+      "id": "fact-4",
+      "text": "implementer loads only the 1-2 pattern reference files specified in its task brief alongside skills/ruby/SKILL.md and skills/ruby-gem-catalog/SKILL.md, never bulk-reading references/Design_Patterns/.",
+      "accepted": false,
+      "removed": false,
+      "recommendedAutomatedVerification": true,
+      "automatedVerification": true
+    },
+    {
+      "id": "fact-5",
+      "text": "references/design_patterns_in_ruby/ stays in the repository as opt-in/manual reference only and is never referenced in SOUL.md, teammates.yaml, or default skill instructions.",
+      "accepted": false,
+      "removed": false,
+      "recommendedAutomatedVerification": true,
+      "automatedVerification": true
+    },
+    {
+      "id": "fact-6",
+      "text": "cleaner, hardener, and reviewer are all optional on-demand subagent tasks offered after implementer completes, never auto-dispatched.",
+      "accepted": false,
+      "removed": false,
+      "recommendedAutomatedVerification": true,
+      "automatedVerification": true
+    },
+    {
+      "id": "fact-7",
+      "text": "cleaner is lightened to focus on refactoring passing code for design-pattern alignment, OOD/TRUE clarity, and measured performance checks (>=10-20% gain) rather than strict Sandi Metz line/parameter-count gates.",
+      "accepted": false,
+      "removed": false,
+      "recommendedAutomatedVerification": true,
+      "automatedVerification": true
+    },
+    {
+      "id": "fact-8",
+      "text": "hardener and reviewer keep their strict gates when explicitly invoked: hardener enforces hardener_handoff.py route + bwrap write boundary + Mutant + standardrb + bundler-audit + rom-sql, and reviewer remains read-only (todo toolset) auditing only supplied reports.",
+      "accepted": false,
+      "removed": false,
+      "recommendedAutomatedVerification": true,
+      "automatedVerification": true
+    },
+    {
+      "id": "fact-9",
+      "text": "All profile paths remain anchored to $HERMES_HOME/profiles/ruby-craft-profile/, README.md reflects the optional-role workflow, and python3 -m unittest discover -s tests -v passes.",
+      "accepted": false,
+      "removed": false,
+      "recommendedAutomatedVerification": true,
+      "automatedVerification": true
+    }
+  ]
+}

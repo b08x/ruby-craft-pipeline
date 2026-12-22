@@ -75,6 +75,35 @@ class HardenerRoutingTests(unittest.TestCase):
                 },
             )
 
+    def test_routes_single_implement_report_when_cleaner_skipped(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            impl = self._write_report(
+                tmp_dir,
+                "IMPLEMENT.json",
+                [
+                    "lib/my_app/orders.rb",
+                    "spec/my_app/orders_spec.rb",
+                    "README.md",
+                ],
+            )
+
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPT), "route", str(impl)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            output = json.loads(proc.stdout)
+            self.assertEqual(
+                output,
+                {
+                    "production_files": ["lib/my_app/orders.rb"],
+                    "spec_files": ["spec/my_app/orders_spec.rb"],
+                },
+            )
+
     def test_fails_closed_on_traversal_absolute_and_backslashes(self) -> None:
         bad_paths = [
             "../etc/passwd",
