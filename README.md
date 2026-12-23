@@ -1,6 +1,6 @@
 # ruby-craft-profile
 
-Two-workflow Ruby 3.x+ planning and engineering profile (`v0.3.0`) for **Hermes Agent** (`ruby-craft-profile`) and **Antigravity CLI** (`ruby-craft-workflow`):
+Two-workflow Ruby 3.x+ planning and engineering profile (`v0.3.0`) for **Hermes Agent** (`ruby-craft-profile`), **Antigravity CLI** (`ruby-craft-workflow`), and **Mistral Vibe** (`ruby-craft`):
 
 1. **Planning / Brainstorming Workflow (Default):** AgileBloom-style multi-perspective stand-up + Tree of Thoughts (`planner` ↔ `devils-advocate`) authoring `goals/<slug>/`, gated by orchestrator-run `plannotator` CLI human approvals.
 2. **Implementation Workflow (Explicit Opt-In Only):** Design-pattern-first Ruby 3.x+ implementation (`implementer` by default, with optional on-demand `cleaner`, `hardener`, and `reviewer`).
@@ -14,7 +14,7 @@ Planning never touches production or spec code (`lib/`, `app/`, `db/`, `spec/`, 
 - **`devils-advocate`** (`todo`, read-only) — Provides Linguist/Artist/Engineer devil's-advocate critique, surfaces open questions, prunes and scores Tree-of-Thoughts branches (1–5), and audits `plan.md` + `tasks/index.md` (`APPROVE` / `REQUEST_CHANGES`).
 
 ### Implementation (Explicit Opt-In)
-- **`implementer` (default)** — Builds scoped Ruby 3.x+ features, CLI/ROM/Dry components, and initial RSpec/Minitest/Cucumber tests using 1–2 orchestrator-selected design patterns indexed in `$HERMES_HOME/profiles/ruby-craft-profile/skills/ruby-design-patterns/SKILL.md` (`references/design-patterns/<pattern>.md`).
+- **`implementer` (default)** — Builds scoped Ruby 3.x+ features, CLI/ROM/Dry components, and initial RSpec/Minitest/Cucumber tests using 1–2 orchestrator-selected design patterns indexed in `skills/ruby-design-patterns/SKILL.md` (`references/design-patterns/<pattern>.md`).
 - **`cleaner` (optional)** — On-demand refactoring pass for passing code focused on design-pattern alignment, OOD/TRUE clarity, breadth-first stepdown ordering, and measured performance checks (`>=10-20%` gain).
 - **`hardener` (optional)** — On-demand pass invoked only when explicitly requested. Runs scoped Mutant mutation testing, adds missing tests, lints changed tests with StandardRB, and audits dependencies and `rom-sql` queries inside a read-only Bubblewrap (`bwrap`) production boundary (`scripts/hardener_handoff.py`).
 - **`reviewer` (optional)** — On-demand read-only (`todo`-only) gatekeeper auditing the supplied teammate JSON reports and issuing `APPROVE` or `REQUEST_CHANGES`.
@@ -68,6 +68,35 @@ agy plugin list
 
 ---
 
+## Using the Mistral Vibe Plugin (`ruby-craft`)
+
+### 1. Prerequisites
+- **Mistral Vibe** with Agent Plugins 1.0 support
+- **`plannotator` CLI** on `PATH` for planning human approval gates (`plannotator annotate --help`)
+- **Linux `bwrap`** (user namespaces enabled) if you plan to invoke `rubyCraft:hardener`
+
+### 2. Export and Install
+
+```sh
+# Regenerate dists/mistral-vibe/ruby-craft/ from Hermes sources
+python3 scripts/export_mistral_vibe_plugin.py
+
+# Install globally (or copy to .vibe/plugins/ruby-craft/ for project scope)
+cp -r dists/mistral-vibe/ruby-craft ~/.vibe/plugins/ruby-craft
+```
+
+Then run `/reload` inside a Vibe session to load the plugin.
+
+> **Note:** `dists/mistral-vibe/ruby-craft/` is generated. Edit root files (`distribution.yaml`, `SOUL.md`, `teammates.yaml`, `skills/`, `references/`, `scripts/hardener_handoff.py`) and re-run `export_mistral_vibe_plugin.py` rather than hand-editing `dists/`.
+
+### 3. Delegation, Namespacing, and Optional Orchestrator
+- Follows the same two-workflow contract as above (Planning by default, Implementation on explicit request only).
+- Plugin subagents (`agent_type = "subagent"`, strict snake_case TOML under `ai.mistral.vibe/agents/`) are invoked via `task(agent="rubyCraft:<role>")`: `rubyCraft:planner`, `rubyCraft:devils-advocate` (`safe`, read-only), `rubyCraft:implementer`, `rubyCraft:cleaner`, `rubyCraft:hardener` (`scripts/hardener_handoff.py` `bwrap` boundary), and `rubyCraft:reviewer` (`safe`, read-only).
+- Plugin skills are namespaced as `rubyCraft:<skill-name>` (orchestrator entry: `rubyCraft:ruby-craft-pipeline`), and the 17 design-pattern cards export to both `references/design-patterns/` and `ai.mistral.vibe/knowledge/<pattern>/KNOWLEDGE.md`.
+- **Optional standalone orchestrator (`vibe --agent ruby-craft`):** `templates/agents/ruby-craft.toml` and `templates/prompts/ruby-craft.md` live outside `ai.mistral.vibe/agents/` and are **not** auto-loaded by Vibe. Copy them to `~/.vibe/agents/ruby-craft.toml` and `~/.vibe/prompts/ruby-craft.md` if you want a dedicated main agent.
+
+---
+
 ## Using the Hermes Profile (`ruby-craft-profile`)
 
 ### Install & Setup
@@ -96,7 +125,7 @@ plannotator annotate --help
 
 ## Development & Tests
 
-Run the acceptance test suite (Python `unittest`, 8 tests covering `hardener_handoff.py` and `export_antigravity_plugin.py`):
+Run the acceptance test suite (Python `unittest`, 11 tests covering `hardener_handoff.py`, `export_antigravity_plugin.py`, and `export_mistral_vibe_plugin.py`):
 
 ```sh
 python3 -m unittest discover -s tests -v

@@ -12,9 +12,10 @@ This repository is **not application source code**. It is a Hermes agent profile
 distribution (`ruby-craft-profile` v0.3.0) that configures a six-teammate Ruby
 planning and engineering roster (`planner`, `devils-advocate`, `implementer`,
 `cleaner`, `hardener`, `reviewer`) via the `hermes-teammates` plugin and the
-Hermes Kanban board, and exports an Antigravity plugin (`ruby-craft-workflow`).
+Hermes Kanban board, and exports plugins for Antigravity (`ruby-craft-workflow`)
+and Mistral Vibe (`ruby-craft`).
 Agents working in this repo are editing profile configuration, skills, references,
-the Antigravity exporter, and the Python hardener-handoff tool — not a Ruby application.
+the plugin exporters, and the Python hardener-handoff tool — not a Ruby application.
 
 ## Directory structure
 
@@ -33,11 +34,13 @@ the Antigravity exporter, and the Python hardener-handoff tool — not a Ruby ap
 │                         # implementer, cleaner, hardener, reviewer)
 ├── .gitignore            # Secrets, runtime DBs, user data, infrastructure paths
 ├── scripts/
-│   ├── export_antigravity_plugin.py  # Exports Hermes profile to Antigravity plugin
-│   └── hardener_handoff.py           # Python CLI: artifact routing + bwrap write boundary
+│   ├── export_antigravity_plugin.py   # Exports Hermes profile to Antigravity plugin
+│   ├── export_mistral_vibe_plugin.py  # Exports Hermes profile to Mistral Vibe plugin
+│   └── hardener_handoff.py            # Python CLI: artifact routing + bwrap write boundary
 ├── tests/
-│   ├── test_export_antigravity_plugin.py  # Antigravity exporter tests (2 tests)
-│   └── test_hardener_handoff.py           # Handoff & bwrap tests (6 tests)
+│   ├── test_export_antigravity_plugin.py   # Antigravity exporter tests (2 tests)
+│   ├── test_export_mistral_vibe_plugin.py  # Mistral Vibe exporter tests (3 tests)
+│   └── test_hardener_handoff.py            # Handoff & bwrap tests (6 tests)
 ├── skills/
 │   ├── brainstorm/SKILL.md           # AgileBloom-style stand-up & open-questions capture
 │   ├── goal-setup/SKILL.md           # Plannotator goal package authoring (goals/<slug>/)
@@ -62,7 +65,8 @@ the Antigravity exporter, and the Python hardener-handoff tool — not a Ruby ap
 ├── references/
 │   ├── design-patterns/              # 17 compact Ruby 3.x+ pattern cards
 │   └── subagent-report-contract.md   # 5-field JSON report contract
-└── dists/antigravity/ruby-craft-workflow/  # Generated Antigravity plugin bundle
+├── dists/antigravity/ruby-craft-workflow/  # Generated Antigravity plugin bundle
+└── dists/mistral-vibe/ruby-craft/          # Generated Mistral Vibe plugin bundle
 ```
 
 ## Essential commands
@@ -86,6 +90,12 @@ python3 scripts/export_antigravity_plugin.py
 agy plugin validate dists/antigravity/ruby-craft-workflow --strict
 agy plugin install ./dists/antigravity/ruby-craft-workflow
 agy plugin enable ruby-craft-workflow
+```
+
+Export the Mistral Vibe plugin bundle (`dists/mistral-vibe/ruby-craft/`):
+
+```sh
+python3 scripts/export_mistral_vibe_plugin.py
 ```
 
 Route implementer (and optional cleaner) JSON reports into typed file lists
@@ -141,6 +151,8 @@ The orchestrator coordinates the six-teammate roster across two strictly separat
   `implementer` alone by default (scoped via `skills/ruby-design-patterns/SKILL.md` to 1–2 cards under `references/design-patterns/`), with optional on-demand `cleaner`, `hardener`, and `reviewer`.
 
 In Antigravity (`ruby-craft-workflow` / `/ruby-craft-pipeline`), `teammate_assign` / `teammate_chain` map to `invoke_subagent`, `teammate_request_changes` maps to `send_message`, and `kanban_complete` maps to orchestrator verification of the 5-field fenced JSON report.
+
+In Mistral Vibe (`ruby-craft`), `teammate_assign` / `teammate_chain` map to `task(agent="rubyCraft:<role>")` (`ai.mistral.vibe/agents/*.toml`), plugin skills namespace as `rubyCraft:<skill-name>` (orchestrator entry: `rubyCraft:ruby-craft-pipeline`), and the 17 design-pattern cards export to `ai.mistral.vibe/knowledge/<pattern>/KNOWLEDGE.md`.
 
 1. **Chain phases** with `teammate_chain` (1–8 linked cards). Each phase lands in
    the Kanban `Review` column; parent results flow automatically.
@@ -254,8 +266,9 @@ Every teammate ends its response with a single fenced JSON block:
 ## Testing
 
 - This repo's own tests are Python unittest under `tests/`; run with
-  `python3 -m unittest discover -s tests -v` (8 tests total: 6 in
-  `test_hardener_handoff.py`, 2 in `test_export_antigravity_plugin.py`, all passing).
+  `python3 -m unittest discover -s tests -v` (11 tests total: 6 in
+  `test_hardener_handoff.py`, 2 in `test_export_antigravity_plugin.py`, 3 in
+  `test_export_mistral_vibe_plugin.py`, all passing).
 - Target Ruby projects use RSpec, Minitest, and/or Cucumber depending on the
   teammate and phase; hardener adds missing tests and lints changed test files
   with `bundle exec standardrb --no-fix`.
@@ -282,8 +295,14 @@ Every teammate ends its response with a single fenced JSON block:
   `required: false` — configure your preferred provider in `.env` if needed.
 - A malformed `roster_file` in `config.yaml` (pointing to `teammates.yaml`) fails softly to an empty roster —
   validate with `/teammates` in a fresh chat.
-- **`dists/antigravity/ruby-craft-workflow/` is generated** by
-  `scripts/export_antigravity_plugin.py` from `distribution.yaml`, `SOUL.md`, `teammates.yaml`,
-  `skills/`, `references/`, and `scripts/hardener_handoff.py`. Do not hand-edit
-  files under `dists/`; re-run the exporter and `agy plugin validate --strict`
-  after source changes.
+- **`dists/antigravity/ruby-craft-workflow/` and `dists/mistral-vibe/ruby-craft/` are generated**
+  by `scripts/export_antigravity_plugin.py` and `scripts/export_mistral_vibe_plugin.py` from
+  `distribution.yaml`, `SOUL.md`, `teammates.yaml`, `skills/`, `references/`, and
+  `scripts/hardener_handoff.py`. Do not hand-edit files under `dists/`; re-run the exporters,
+  `agy plugin validate --strict`, and `python3 -m unittest discover -s tests -v` after source changes.
+- **Mistral Vibe plugin schema & templates:** `ai.mistral.vibe/agents/*.toml` strictly requires
+  snake_case keys (`_PluginAgentDocument` with `extra="forbid"`, `agent_type = "subagent"` only),
+  while `plugin.json` `extensions["ai.mistral.vibe"]` uses camelCase. `export_mistral_vibe_plugin.py`
+  fails closed (exit `2`) on reserved `toolNamespace` values (`vibe`, `agent`, `subagent`, etc.) or
+  missing `teammates.yaml` roles. `templates/agents/ruby-craft.toml` and
+  `templates/prompts/ruby-craft.md` are user-copied templates not auto-loaded by Vibe.
