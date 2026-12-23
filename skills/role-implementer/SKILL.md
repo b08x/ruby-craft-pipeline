@@ -13,7 +13,7 @@ metadata:
    - Weirich `fail` (new exception) vs `raise` (re-raise), custom domain error hierarchies, and `Result` objects for expected failures.
    - Modern Ruby 3.x+ (`Data.define`, endless methods, pattern matching, `Hash#fetch`, `defined?(@var)` memoization).
    - Breadth-first stepdown method ordering (public entry points -> altitude-2 private stages -> altitude-3 helpers -> leaf utilities).
-2. Load **only** the 1–2 `$HERMES_HOME/profiles/ruby-craft-profile/references/Design_Patterns/*.md` files explicitly named in your task brief. Never bulk-read `$HERMES_HOME/profiles/ruby-craft-profile/references/Design_Patterns/` or load unrequested pattern references.
+2. Load **only** the 1–2 `$HERMES_HOME/profiles/ruby-craft-profile/references/design-patterns/*.md` files explicitly named in your task brief. Never bulk-read `$HERMES_HOME/profiles/ruby-craft-profile/references/design-patterns/` or load unrequested pattern references.
 3. Consult `$HERMES_HOME/profiles/ruby-craft-profile/skills/ruby-gem-catalog/SKILL.md` before introducing new gems; prefer vetted stack choices and check Context7 IDs when possible.
 4. Write unit tests (RSpec/Minitest) and acceptance specs (Cucumber/Gherkin when applicable) covering public interfaces only.
 

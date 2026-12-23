@@ -1,17 +1,21 @@
 # AGENTS.md — ruby-craft-profile
 
-<!-- optional-hardener-policy -->
-> **Optional Hardener Policy:** The default pipeline runs `implementer -> cleaner -> reviewer`.
-> Do **not** auto-dispatch `hardener`. Only invoke `hardener` at the end when explicitly prompted by the user,
+<!-- two-workflow-policy -->
+> **Two-Workflow & Optional Hardener Policy:** The profile defaults to **Workflow 1: Planning / Brainstorming**
+> (`planner` + `devils-advocate` + orchestrator `plannotator` CLI gates) and never touches production code unless
+> the user explicitly requests **Workflow 2: Implementation**. In Implementation, the default runs `implementer` alone;
+> do **not** auto-dispatch `cleaner`, `hardener`, or `reviewer`. Only invoke `hardener` when explicitly prompted,
 > and always enforce deterministic routing and the Bubblewrap (`bwrap`) write boundary via
 > `$HERMES_HOME/profiles/ruby-craft-profile/scripts/hardener_handoff.py`.
 
 This repository is **not application source code**. It is a Hermes agent profile
-distribution (`ruby-craft-profile` v0.3.0) that configures a four-teammate Ruby
-engineering roster (`implementer`, `cleaner`, `hardener`, `reviewer`) via the
-`hermes-teammates` plugin and the Hermes Kanban board. Agents working in this
-repo are editing profile configuration, skills, references, and the Python
-hardener-handoff tool — not a Ruby application.
+distribution (`ruby-craft-profile` v0.3.0) that configures a six-teammate Ruby
+planning and engineering roster (`planner`, `devils-advocate`, `implementer`,
+`cleaner`, `hardener`, `reviewer`) via the `hermes-teammates` plugin and the
+Hermes Kanban board, and exports plugins for Antigravity (`ruby-craft-workflow`)
+and Mistral Vibe (`ruby-craft`).
+Agents working in this repo are editing profile configuration, skills, references,
+the plugin exporters, and the Python hardener-handoff tool — not a Ruby application.
 
 ## Directory structure
 
@@ -26,13 +30,23 @@ hardener-handoff tool — not a Ruby application.
 │                         # env_requires, distribution_owned file list)
 ├── SOUL.md               # Orchestrator rules: kanban gates, hardener handoff,
 │                         # write boundary, final approval
-├── teammates.yaml        # Four teammate definitions (toolsets + instructions)
+├── teammates.yaml        # Six teammate definitions (planner, devils-advocate,
+│                         # implementer, cleaner, hardener, reviewer)
 ├── .gitignore            # Secrets, runtime DBs, user data, infrastructure paths
 ├── scripts/
-│   └── hardener_handoff.py   # Python CLI: artifact routing + bwrap write boundary
+│   ├── export_antigravity_plugin.py   # Exports Hermes profile to Antigravity plugin
+│   ├── export_mistral_vibe_plugin.py  # Exports Hermes profile to Mistral Vibe plugin
+│   └── hardener_handoff.py            # Python CLI: artifact routing + bwrap write boundary
 ├── tests/
-│   └── test_hardener_handoff.py   # Python unittest acceptance tests (5 tests)
+│   ├── test_export_antigravity_plugin.py   # Antigravity exporter tests (2 tests)
+│   ├── test_export_mistral_vibe_plugin.py  # Mistral Vibe exporter tests (3 tests)
+│   └── test_hardener_handoff.py            # Handoff & bwrap tests (6 tests)
 ├── skills/
+│   ├── brainstorm/SKILL.md           # AgileBloom-style stand-up & open-questions capture
+│   ├── goal-setup/SKILL.md           # Plannotator goal package authoring (goals/<slug>/)
+│   ├── plannotator-gates/SKILL.md    # Orchestrator-only Plannotator CLI gate contract
+│   ├── task-briefs/SKILL.md          # Flat task briefs & dependency index (goals/<slug>/tasks/)
+│   ├── tree-of-thoughts/SKILL.md     # Branch exploration, pruning, and 1-5 scoring
 │   ├── role-implementer/SKILL.md     # implementer standards
 │   ├── role-cleaner/
 │   │   ├── SKILL.md                  # cleaner standards & checklist
@@ -43,11 +57,16 @@ hardener-handoff tool — not a Ruby application.
 │   ├── ruby/
 │   │   ├── SKILL.md                  # idiomatic Ruby 3.x+ skill
 │   │   └── references/               # error handling, ordering, OOD, perf
+│   ├── ruby-design-patterns/
+│   │   └── SKILL.md                  # compact pattern-selection index
 │   └── ruby-gem-catalog/
 │       ├── SKILL.md                  # vetted gem table with Context7 IDs
 │       └── references/gems.json      # vetted Ruby gem catalog
-└── references/
-    └── subagent-report-contract.md   # 5-field JSON report contract
+├── references/
+│   ├── design-patterns/              # 17 compact Ruby 3.x+ pattern cards
+│   └── subagent-report-contract.md   # 5-field JSON report contract
+├── dists/antigravity/ruby-craft-workflow/  # Generated Antigravity plugin bundle
+└── dists/mistral-vibe/ruby-craft/          # Generated Mistral Vibe plugin bundle
 ```
 
 ## Essential commands
@@ -64,17 +83,33 @@ or
 python3 tests/test_hardener_handoff.py
 ```
 
-Route implementer + cleaner JSON reports into typed file lists
+Export, validate, and install the Antigravity plugin bundle (`dists/antigravity/ruby-craft-workflow/`):
+
+```sh
+python3 scripts/export_antigravity_plugin.py
+agy plugin validate dists/antigravity/ruby-craft-workflow --strict
+agy plugin install ./dists/antigravity/ruby-craft-workflow
+agy plugin enable ruby-craft-workflow
+```
+
+Export the Mistral Vibe plugin bundle (`dists/mistral-vibe/ruby-craft/`):
+
+```sh
+python3 scripts/export_mistral_vibe_plugin.py
+```
+
+Route implementer (and optional cleaner) JSON reports into typed file lists
 (`production_files` / `spec_files`):
 
 ```sh
-python3 scripts/hardener_handoff.py route IMPLEMENT.json CLEAN.json
+python3 scripts/hardener_handoff.py route IMPLEMENT.json [CLEAN.json]
 ```
 
 Fail-closed: nonzero exit means do not proceed. Output is JSON printed to stdout.
 
 Run a hardener command inside the Linux bubblewrap write-boundary sandbox
-(`lib/`, `app/`, `db/` read-only; only `spec/` writable):
+(`lib/`, `app/`, `db/` read-only; only `spec/` writable by default, or pass
+`--spec-dir test` to both `route` and `run` for `test/`):
 
 ```sh
 python3 scripts/hardener_handoff.py run --repo /path/to/target -- <HARDENER_COMMAND...>
@@ -98,17 +133,26 @@ hermes tools enable kanban
 Pre-tag/runtime verification (from README.md):
 - `git ls-files` — confirm zero secrets (`.env`, `auth.json`), zero SQLite ledgers
   (`*.db*`, `plugin-data/`), zero user directories (`memories/`, `sessions/`)
-- In a fresh chat, `/teammates` loads `teammates.yaml` with implementer, cleaner,
-  hardener, reviewer and zero validation errors
-- Kanban smoke test: run a `teammate_chain` on a small Ruby class; cards land in
-  Review, stop without auto-completing, `kanban_complete` unlocks the next specialist
+- In a fresh chat, `/teammates` loads `teammates.yaml` with `planner`,
+  `devils-advocate`, `implementer`, `cleaner`, `hardener`, and `reviewer` and zero
+  validation errors
+- Planning smoke test: start with a feature request (no "implement"); `planner` ↔
+  `devils-advocate` author `goals/<slug>/` and orchestrator runs `plannotator` gates
+- Implementation smoke test: explicitly ask to implement; `implementer` runs alone
+  by default, lands in Review, stops without auto-completing
 
 ## Architecture and control flow
 
-The orchestrator (you, when acting as the profile's orchestrator) coordinates
-the fixed roster through sequential Kanban phases:
+The orchestrator coordinates the six-teammate roster across two strictly separated workflows:
 
-`implementer` → `cleaner` → `reviewer` (plus optional `hardener` → `reviewer` when prompted)
+- **Workflow 1: Planning / Brainstorming (Default):**
+  `planner` ↔ `devils-advocate` (`teammate_chain`: stand-up + Tree of Thoughts + `goals/<slug>/`) → orchestrator `plannotator` CLI gates (`interview` → `facts` → `plan` → `brief-index`) → stops at the planning boundary.
+- **Workflow 2: Implementation (Explicit Opt-In Only):**
+  `implementer` alone by default (scoped via `skills/ruby-design-patterns/SKILL.md` to 1–2 cards under `references/design-patterns/`), with optional on-demand `cleaner`, `hardener`, and `reviewer`.
+
+In Antigravity (`ruby-craft-workflow` / `/ruby-craft-pipeline`), `teammate_assign` / `teammate_chain` map to `invoke_subagent`, `teammate_request_changes` maps to `send_message`, and `kanban_complete` maps to orchestrator verification of the 5-field fenced JSON report.
+
+In Mistral Vibe (`ruby-craft`), `teammate_assign` / `teammate_chain` map to `task(agent="rubyCraft:<role>")` (`ai.mistral.vibe/agents/*.toml`), plugin skills namespace as `rubyCraft:<skill-name>` (orchestrator entry: `rubyCraft:ruby-craft-pipeline`), and the 17 design-pattern cards export to `ai.mistral.vibe/knowledge/<pattern>/KNOWLEDGE.md`.
 
 1. **Chain phases** with `teammate_chain` (1–8 linked cards). Each phase lands in
    the Kanban `Review` column; parent results flow automatically.
@@ -125,23 +169,23 @@ the fixed roster through sequential Kanban phases:
 ### Mandatory hardener handoff & write boundary
 
 Toolset narrowing cannot restrict writes to `spec/` while keeping `lib/` read-only.
-Before approving the `cleaner` card and unlocking `hardener`:
+Before unlocking `hardener`:
 
-1. Save validated `implementer` and `cleaner` reports as `IMPLEMENT.json` and
-   `CLEAN.json`.
+1. Save the validated `implementer` report as `IMPLEMENT.json` (and `cleaner`
+   report as `CLEAN.json` if `cleaner` was run).
 2. Derive typed file lists deterministically:
 
    ```sh
-   python3 scripts/hardener_handoff.py route IMPLEMENT.json CLEAN.json
+   python3 scripts/hardener_handoff.py route IMPLEMENT.json [CLEAN.json]
    ```
 
    Do not proceed on nonzero exit. Never substitute raw `artifacts` lists for the
    derived `production_files` and `spec_files` arrays. Artifacts outside
-   `lib/`, `app/`, `db/` (production roots) or `spec/` (spec root) are excluded
-   (e.g. docs, configs).
+   `lib/`, `app/`, `db/` (production roots) or `spec/` (the default spec root;
+   override with `--spec-dir test`) are excluded (e.g. docs, configs).
 
 3. Run hardener inside the bwrap sandbox so `lib/`, `app/`, `db/` are read-only
-   and only `spec/` (or `test/`) is writable:
+   and only `spec/` (or `--spec-dir test`) is writable:
 
    ```sh
    python3 scripts/hardener_handoff.py run --repo /path/to/target -- <CMD>
@@ -152,6 +196,15 @@ Before approving the `cleaner` card and unlocking `hardener`:
 
 ### Teammate responsibilities
 
+- **planner**: strictly planning-only; runs AgileBloom stand-up proposals,
+  Tree-of-Thoughts branch exploration/expansion, and authors `goals/<slug>/`
+  (`interview.json`, `facts-review.json`, `facts.md`, `goal.md`, `plan.md`,
+  `tasks/`). Toolsets: file, todo. Never touches production/spec files or runs
+  `plannotator`.
+- **devils-advocate**: read-only planning critic; provides AgileBloom
+  Linguist/Artist/Engineer critique, captures open questions, prunes/scores
+  Tree-of-Thoughts branches (1–5), and audits `plan.md` + `tasks/index.md`.
+  Toolsets: todo only (no file/terminal/web).
 - **implementer**: builds scoped Ruby 3.x+ features, CLI/ROM/Dry components,
   initial RSpec/Minitest/Cucumber tests. Toolsets: file, terminal, todo.
 - **cleaner**: refactors passing code using Sandi Metz heuristics, OOD/TRUE,
@@ -213,7 +266,9 @@ Every teammate ends its response with a single fenced JSON block:
 ## Testing
 
 - This repo's own tests are Python unittest under `tests/`; run with
-  `python3 -m unittest discover -s tests -v` (5 tests, all passing).
+  `python3 -m unittest discover -s tests -v` (11 tests total: 6 in
+  `test_hardener_handoff.py`, 2 in `test_export_antigravity_plugin.py`, 3 in
+  `test_export_mistral_vibe_plugin.py`, all passing).
 - Target Ruby projects use RSpec, Minitest, and/or Cucumber depending on the
   teammate and phase; hardener adds missing tests and lints changed test files
   with `bundle exec standardrb --no-fix`.
@@ -238,5 +293,16 @@ Every teammate ends its response with a single fenced JSON block:
   REQUEST_CHANGES.
 - **`OPENAI_API_KEY`** is listed in `distribution.yaml` `env_requires` but marked
   `required: false` — configure your preferred provider in `.env` if needed.
-- A malformed `roster_file` in `teammates.yaml` fails softly to an empty roster —
+- A malformed `roster_file` in `config.yaml` (pointing to `teammates.yaml`) fails softly to an empty roster —
   validate with `/teammates` in a fresh chat.
+- **`dists/antigravity/ruby-craft-workflow/` and `dists/mistral-vibe/ruby-craft/` are generated**
+  by `scripts/export_antigravity_plugin.py` and `scripts/export_mistral_vibe_plugin.py` from
+  `distribution.yaml`, `SOUL.md`, `teammates.yaml`, `skills/`, `references/`, and
+  `scripts/hardener_handoff.py`. Do not hand-edit files under `dists/`; re-run the exporters,
+  `agy plugin validate --strict`, and `python3 -m unittest discover -s tests -v` after source changes.
+- **Mistral Vibe plugin schema & templates:** `ai.mistral.vibe/agents/*.toml` strictly requires
+  snake_case keys (`_PluginAgentDocument` with `extra="forbid"`, `agent_type = "subagent"` only),
+  while `plugin.json` `extensions["ai.mistral.vibe"]` uses camelCase. `export_mistral_vibe_plugin.py`
+  fails closed (exit `2`) on reserved `toolNamespace` values (`vibe`, `agent`, `subagent`, etc.) or
+  missing `teammates.yaml` roles. `templates/agents/ruby-craft.toml` and
+  `templates/prompts/ruby-craft.md` are user-copied templates not auto-loaded by Vibe.

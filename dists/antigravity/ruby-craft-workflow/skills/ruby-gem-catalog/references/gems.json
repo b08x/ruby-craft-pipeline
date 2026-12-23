@@ -1,0 +1,1086 @@
+[
+  {
+    "name": "async-job",
+    "classification": {
+      "primary": "background_jobs",
+      "secondary": null,
+      "sub_categories": [
+        "job_queues",
+        "job_scheduling"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "An asynchronous job queue for Ruby.",
+      "agent_description": "Lightweight async-based job queue using Ruby's native async/evented runtime without external dependencies like Redis. Ideal for small-to-medium I/O-bound async workloads.",
+      "attaches_to": "background"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 3,
+      "coupling": 1,
+      "abstraction_leak": "medium"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [
+      "async",
+      "string-format"
+    ],
+    "description": "An asynchronous job queue for Ruby.",
+    "homepage": "",
+    "source_code_uri": "https://github.com/socketry/async-job",
+    "context7_id": "/socketry/async-job",
+    "preferred": false,
+    "genai_uses": null
+  },
+  {
+    "name": "chronic",
+    "classification": {
+      "primary": "text_search",
+      "secondary": null,
+      "sub_categories": [
+        "nlp_tokenization"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Chronic is a natural language date/time parser written in pure Ruby.",
+      "agent_description": "Pure Ruby library for parsing natural language date/time strings (e.g., 'tomorrow at 5pm', 'next Monday') into Time/DateTime objects.",
+      "attaches_to": "text"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 3,
+      "coupling": 1,
+      "abstraction_leak": "medium"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [],
+    "description": "Chronic is a natural language date/time parser written in pure Ruby.",
+    "homepage": "http://github.com/mojombo/chronic",
+    "source_code_uri": "http://github.com/mojombo/chronic",
+    "context7_id": "/mojombo/chronic",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "csvreader",
+    "classification": {
+      "primary": "document_parsing",
+      "secondary": null,
+      "sub_categories": [
+        "csv_tabular_formats",
+        "json_yaml_serialization"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "csvreader - read tabular data in the comma-separated values (csv) format the right way (uses best practices out-of-the-box with zero-configuration)",
+      "agent_description": "Zero-configuration CSV parser following best practices for tabular data ingestion, ETL workflows, and format conversion with csvjson/csvyaml/tabreader.",
+      "attaches_to": "document"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 2,
+      "coupling": 2,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [
+      "csvjson",
+      "csvyaml",
+      "tabreader"
+    ],
+    "description": "csvreader - read tabular data in the comma-separated values (csv) format the right way (uses best practices out-of-the-box with zero-configuration)",
+    "homepage": "https://github.com/csvreader/csvreader",
+    "source_code_uri": "https://github.com/csvreader/csvreader",
+    "context7_id": "/csvreader/csvreader",
+    "preferred": true,
+    "genai_uses": "ETL/preprocessing utility for ingesting and normalizing tabular CSV exports into structured formats for RAG chunking and prompt context assembly."
+  },
+  {
+    "name": "dry-struct",
+    "classification": {
+      "primary": "runtime_validation",
+      "secondary": null,
+      "sub_categories": [
+        "type_containers_structs"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Typed structs and value objects",
+      "agent_description": "Typed immutable structs and value objects with strict runtime type constraints via dry-types. Ideal for replacing plain hashes in domain models, form objects, or API contracts.",
+      "attaches_to": "runtime"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 2,
+      "coupling": 2,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": false,
+      "native_ext": false
+    },
+    "dependencies": [
+      "dry-core",
+      "dry-types",
+      "ice_nine",
+      "zeitwerk"
+    ],
+    "description": "Typed structs and value objects",
+    "homepage": "https://dry-rb.org/gems/dry-struct",
+    "source_code_uri": "https://github.com/dry-rb/dry-struct",
+    "context7_id": "/dry-rb/dry-struct",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "dry-types",
+    "classification": {
+      "primary": "runtime_validation",
+      "secondary": null,
+      "sub_categories": [
+        "type_containers_structs"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Type system for Ruby supporting coercions, constraints and complex types like structs, value objects, enums etc",
+      "agent_description": "Runtime type system for Ruby supporting coercions, constraints, structs, value objects, and enums. Integrates with dry-struct, dry-validation, and rom-sql.",
+      "attaches_to": "runtime"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 2,
+      "coupling": 3,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": false,
+      "native_ext": false
+    },
+    "dependencies": [
+      "bigdecimal",
+      "concurrent-ruby",
+      "dry-core",
+      "dry-inflector",
+      "dry-logic",
+      "zeitwerk"
+    ],
+    "description": "Type system for Ruby supporting coercions, constraints and complex types like structs, value objects, enums etc",
+    "homepage": "https://dry-rb.org/gems/dry-types",
+    "source_code_uri": "https://github.com/dry-rb/dry-types",
+    "context7_id": "/dry-rb/dry-types",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "facets",
+    "classification": {
+      "primary": "core_extensions",
+      "secondary": null,
+      "sub_categories": [
+        "language_core_extensions"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Atomic, granular collection of extension methods and utility classes for Ruby.",
+      "agent_description": "Lightweight, modular core extensions stored in individual files for granular requires without heavy ActiveSupport dependencies.",
+      "attaches_to": "core"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 3,
+      "coupling": 1,
+      "abstraction_leak": "medium"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": false,
+      "native_ext": false
+    },
+    "dependencies": [],
+    "description": "Atomic, granular collection of extension methods and utility classes for Ruby.",
+    "homepage": "https://rubyworks.github.io/facets",
+    "source_code_uri": "https://github.com/rubyworks/facets",
+    "context7_id": "/rubyworks/facets",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "gli",
+    "classification": {
+      "primary": "cli_libraries",
+      "secondary": null,
+      "sub_categories": [
+        "cli_frameworks"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Build command-suite CLI apps with commands, options, and documentation.",
+      "agent_description": "DSL for building structured subcommand CLI applications with option parsing, help docs, and clean testability.",
+      "attaches_to": "cli"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 1,
+      "coupling": 1,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": false,
+      "native_ext": false
+    },
+    "dependencies": [
+      "ostruct"
+    ],
+    "description": "Build command-suite CLI apps with commands, options, and documentation.",
+    "homepage": "https://davetron5000.github.io/gli/",
+    "source_code_uri": "https://github.com/davetron5000/gli/",
+    "context7_id": "/davetron5000/gli",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "image_processing",
+    "classification": {
+      "primary": "media_processing",
+      "secondary": null,
+      "sub_categories": [
+        "image_processing",
+        "audio_music_processing"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "High-level wrapper for processing images for the web with ImageMagick or libvips.",
+      "agent_description": "Resize, crop, convert formats, and optimize web images via ImageMagick or libvips in web apps, background jobs, or CLI pipelines.",
+      "attaches_to": "media"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 2,
+      "coupling": 1,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [],
+    "description": "High-level wrapper for processing images for the web with ImageMagick or libvips.",
+    "homepage": "https://github.com/janko/image_processing",
+    "source_code_uri": "https://github.com/janko/image_processing",
+    "context7_id": "/janko/image_processing",
+    "preferred": true,
+    "genai_uses": "Preprocessing/ETL utility for resizing, converting, or optimizing images before feeding into multimodal pipelines."
+  },
+  {
+    "name": "kreuzberg",
+    "classification": {
+      "primary": "document_parsing",
+      "secondary": null,
+      "sub_categories": [
+        "structured_extractors"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "High-performance document intelligence library with a Rust core and Ruby bindings via Magnus (75+ formats, OCR, chunking).",
+      "agent_description": "Extracts text, metadata, and structured data from 75+ file formats (PDF, DOCX, PPTX, XLSX, HTML, images via OCR, email, archives) using a Rust core.",
+      "attaches_to": "document"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 2,
+      "coupling": 1,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [
+      "rb_sys",
+      "sorbet-runtime"
+    ],
+    "description": "High-performance document intelligence library with a Rust core and Ruby bindings via Magnus.",
+    "homepage": "https://github.com/kreuzberg-dev/kreuzberg-lts",
+    "source_code_uri": "https://github.com/kreuzberg-dev/kreuzberg-lts",
+    "context7_id": "/kreuzberg-dev/kreuzberg",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "lingua",
+    "classification": {
+      "primary": "text_search",
+      "secondary": null,
+      "sub_categories": [
+        "nlp_tokenization"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Provides sentence splitting, syllable, and text-quality algorithms.",
+      "agent_description": "Sentence splitting, syllable counting, readability scoring, and linguistic text-quality preprocessing.",
+      "attaches_to": "text"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 3,
+      "coupling": 1,
+      "abstraction_leak": "medium"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [],
+    "description": "Provides sentence splitting, syllable, and text-quality algorithms.",
+    "homepage": "http://github.com/dbalatero/lingua",
+    "source_code_uri": "http://github.com/dbalatero/lingua",
+    "context7_id": "/dbalatero/lingua",
+    "preferred": true,
+    "genai_uses": "Text preprocessing utilities for prompt chunking, document preprocessing, and text-quality validation."
+  },
+  {
+    "name": "loofah",
+    "classification": {
+      "primary": "document_parsing",
+      "secondary": null,
+      "sub_categories": [
+        "html_xml_parsing"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Manipulate, transform, and sanitize HTML/XML documents and fragments on top of Nokogiri.",
+      "agent_description": "Nokogiri-backed HTML/XML sanitization (html5lib safelists for XSS prevention) and fragment transformation.",
+      "attaches_to": "document"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 2,
+      "coupling": 1,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [
+      "crass",
+      "nokogiri"
+    ],
+    "description": "Manipulate, transform, and sanitize HTML/XML documents and fragments on top of Nokogiri.",
+    "homepage": "https://github.com/flavorjones/loofah",
+    "source_code_uri": "https://github.com/flavorjones/loofah",
+    "context7_id": "/flavorjones/loofah",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "open3",
+    "classification": {
+      "primary": "servers_concurrency",
+      "secondary": null,
+      "sub_categories": [
+        "process_supervision"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Popen, but with stderr, too",
+      "agent_description": "Safe execution of external subprocesses with full stdin, stdout, stderr, and exit-status capture.",
+      "attaches_to": "servers"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 3,
+      "coupling": 1,
+      "abstraction_leak": "medium"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": false,
+      "native_ext": false
+    },
+    "dependencies": [],
+    "description": "Popen, but with stderr, too",
+    "homepage": "https://github.com/ruby/open3",
+    "source_code_uri": "https://github.com/ruby/open3",
+    "context7_id": "/ruby/open3",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "pgvector",
+    "classification": {
+      "primary": "persistence",
+      "secondary": null,
+      "sub_categories": [
+        "specialized_datastores",
+        "database_drivers"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "pgvector support for Ruby",
+      "agent_description": "PostgreSQL vector similarity search support for storing and querying high-dimensional embeddings.",
+      "attaches_to": "persistence"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 4,
+      "coupling": 1,
+      "abstraction_leak": "high"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [],
+    "description": "pgvector support for Ruby",
+    "homepage": "https://github.com/pgvector/pgvector-ruby",
+    "source_code_uri": "https://github.com/pgvector/pgvector-ruby",
+    "context7_id": "/pgvector/pgvector-ruby",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "sequel",
+    "classification": {
+      "primary": "persistence",
+      "secondary": null,
+      "sub_categories": [
+        "relational_orms"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "The Database Toolkit for Ruby",
+      "agent_description": "Flexible SQL database toolkit with dataset DSL, migrations, connection pooling, and underlying adapter for rom-sql.",
+      "attaches_to": "persistence"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 4,
+      "coupling": 1,
+      "abstraction_leak": "high"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [
+      "bigdecimal"
+    ],
+    "description": "The Database Toolkit for Ruby",
+    "homepage": "https://sequel.jeremyevans.net",
+    "source_code_uri": "https://github.com/jeremyevans/sequel",
+    "context7_id": "/jeremyevans/sequel",
+    "preferred": false,
+    "genai_uses": null
+  },
+  {
+    "name": "shale",
+    "classification": {
+      "primary": "document_parsing",
+      "secondary": null,
+      "sub_categories": [
+        "json_yaml_serialization"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Ruby object mapper and serializer for XML, JSON, TOML, CSV and YAML.",
+      "agent_description": "Declarative Ruby object mapper and serializer across XML, JSON, TOML, CSV, and YAML.",
+      "attaches_to": "document"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 2,
+      "coupling": 1,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [
+      "bigdecimal"
+    ],
+    "description": "Ruby object mapper and serializer for XML, JSON, TOML, CSV and YAML.",
+    "homepage": "https://shalerb.org",
+    "source_code_uri": "https://github.com/kgiszczak/shale",
+    "context7_id": "/kgiszczak/shale",
+    "preferred": true,
+    "genai_uses": "Converts and validates structured LLM payloads, tool outputs, and metadata across XML, JSON, TOML, CSV, and YAML."
+  },
+  {
+    "name": "tty-command",
+    "classification": {
+      "primary": "cli_libraries",
+      "secondary": null,
+      "sub_categories": [
+        "terminal_styling"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Execute shell commands with pretty output logging and capture stdout, stderr, and exit status.",
+      "agent_description": "CLI subprocess runner with colorized logging, stdout/stderr/exit capture, and stream redirection.",
+      "attaches_to": "cli"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 1,
+      "coupling": 1,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": false,
+      "native_ext": false
+    },
+    "dependencies": [
+      "pastel"
+    ],
+    "description": "Execute shell commands with pretty output logging and capture stdout, stderr, and exit status.",
+    "homepage": "https://ttytoolkit.org",
+    "source_code_uri": "https://github.com/piotrmurach/tty-command",
+    "context7_id": "/piotrmurach/tty-command",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "tty-which",
+    "classification": {
+      "primary": "cli_libraries",
+      "secondary": null,
+      "sub_categories": [
+        "cli_frameworks"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Platform independent implementation of Unix which command.",
+      "agent_description": "Cross-platform executable PATH lookup for verifying external CLI binary dependencies before execution.",
+      "attaches_to": "cli"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 1,
+      "coupling": 1,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": false,
+      "native_ext": false
+    },
+    "dependencies": [],
+    "description": "Platform independent implementation of Unix which command.",
+    "homepage": "https://ttytoolkit.org",
+    "source_code_uri": "https://github.com/piotrmurach/tty-which",
+    "context7_id": "/piotrmurach/tty-which",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "yajl-ruby",
+    "classification": {
+      "primary": "document_parsing",
+      "secondary": null,
+      "sub_categories": [
+        "json_yaml_serialization"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Ruby C bindings to the Yajl JSON stream-based parser library.",
+      "agent_description": "High-performance streaming JSON parsing and generation via C bindings for large JSON files or API streams.",
+      "attaches_to": "document"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 2,
+      "coupling": 1,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [],
+    "description": "Ruby C bindings to the Yajl JSON stream-based parser library.",
+    "homepage": "https://github.com/brianmario/yajl-ruby",
+    "source_code_uri": "http://github.com/brianmario/yajl-ruby",
+    "context7_id": "/brianmario/yajl-ruby",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "inkmark",
+    "classification": {
+      "primary": "document_parsing",
+      "secondary": null,
+      "sub_categories": [
+        "markdown_prose_parsing"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Fast, AI-first Markdown (CommonMark/GFM) gem for Ruby based on pulldown-cmark (Rust).",
+      "agent_description": "High-performance CommonMark/GFM Markdown parser using Rust pulldown-cmark bindings.",
+      "attaches_to": "document"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 2,
+      "coupling": 1,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [
+      "rb_sys"
+    ],
+    "description": "Fast, AI-first Markdown (CommonMark/GFM) gem for Ruby based on pulldown-cmark (Rust).",
+    "homepage": "https://github.com/yaroslav/inkmark",
+    "source_code_uri": "https://github.com/yaroslav/inkmark",
+    "context7_id": "/yaroslav/inkmark",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "schematist",
+    "classification": {
+      "primary": "runtime_validation",
+      "secondary": null,
+      "sub_categories": [
+        "schema_validation"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Compact Ruby DSL for building standards-oriented JSON Schema documents from Ruby.",
+      "agent_description": "Lightweight Ruby DSL for generating JSON Schema documents for API contracts, config validation, and OpenAPI specs.",
+      "attaches_to": "runtime"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 2,
+      "coupling": 1,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": false,
+      "native_ext": false
+    },
+    "dependencies": [],
+    "description": "Compact Ruby DSL for building standards-oriented JSON Schema documents from Ruby.",
+    "homepage": "https://github.com/crmne/schematist#readme",
+    "source_code_uri": "https://github.com/crmne/schematist",
+    "context7_id": "/crmne/schematist",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "cucumber",
+    "classification": {
+      "primary": "testing_qa",
+      "secondary": null,
+      "sub_categories": [],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Behaviour Driven Development with elegance and joy",
+      "agent_description": "BDD acceptance testing framework executing plain-language Gherkin feature files mapped to Ruby step definitions.",
+      "attaches_to": "testing"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 1,
+      "coupling": 4,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": false,
+      "native_ext": false
+    },
+    "dependencies": [
+      "base64",
+      "builder",
+      "cucumber-ci-environment",
+      "cucumber-core",
+      "cucumber-cucumber-expressions",
+      "cucumber-html-formatter",
+      "cucumber-query",
+      "diff-lcs",
+      "logger",
+      "mini_mime",
+      "multi_test",
+      "sys-uname"
+    ],
+    "description": "Behaviour Driven Development with elegance and joy",
+    "homepage": "https://cucumber.io/",
+    "source_code_uri": "https://github.com/cucumber/cucumber-ruby",
+    "context7_id": "/cucumber/cucumber-ruby",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "cucumber-gherkin",
+    "classification": {
+      "primary": "testing_qa",
+      "secondary": null,
+      "sub_categories": [],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Gherkin parser",
+      "agent_description": "Tokenizes and parses Gherkin feature files (Given/When/Then scenarios) into structured AST nodes for Cucumber BDD suites.",
+      "attaches_to": "testing"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 1,
+      "coupling": 1,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": false,
+      "native_ext": false
+    },
+    "dependencies": [
+      "cucumber-messages"
+    ],
+    "description": "Gherkin parser",
+    "homepage": "https://github.com/cucumber/gherkin",
+    "source_code_uri": "https://github.com/cucumber/gherkin",
+    "context7_id": "/cucumber/gherkin",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "ratatui_ruby",
+    "classification": {
+      "primary": "cli_libraries",
+      "secondary": null,
+      "sub_categories": [
+        "terminal_output"
+      ],
+      "confidence": 0.99
+    },
+    "role": {
+      "description": "Terminal UIs, the Ruby Way \u2014 Ruby bindings to Rust's Ratatui with inline viewports, widgets, and headless TUI testing.",
+      "agent_description": "Native Rust Ratatui TUI bindings for Ruby providing widgets (layouts, charts, tables, text, graphics), inline viewports, managed terminal loop, event polling, and headless Minitest testing.",
+      "attaches_to": "cli"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 1,
+      "coupling": 1,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": false,
+      "native_ext": false
+    },
+    "dependencies": [
+      "rb_sys",
+      "rexml"
+    ],
+    "description": "Terminal UIs, the Ruby Way \u2014 Ruby bindings to Rust's Ratatui.",
+    "homepage": "https://www.ratatui-ruby.dev",
+    "source_code_uri": "https://github.com/setdef/RatatuiRuby",
+    "context7_id": "/setdef/RatatuiRuby",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "rom",
+    "classification": {
+      "primary": "persistence",
+      "secondary": null,
+      "sub_categories": [
+        "relational_orms"
+      ],
+      "confidence": 1.0
+    },
+    "role": {
+      "description": "Persistence and mapping toolkit for Ruby",
+      "agent_description": "Ruby Object Mapper (ROM) separating persistence from domain logic via composable relations, repositories, and changesets.",
+      "attaches_to": "persistence"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 4,
+      "coupling": 2,
+      "abstraction_leak": "high"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [
+      "rom-changeset",
+      "rom-core",
+      "rom-repository"
+    ],
+    "description": "Persistence and mapping toolkit for Ruby",
+    "homepage": "http://rom-rb.org",
+    "source_code_uri": "https://github.com/hanakai-rb/rom",
+    "context7_id": "/hanakai-rb/rom",
+    "preferred": true,
+    "genai_uses": "Structured data access layer for storing and retrieving documents, embeddings, and agent state."
+  },
+  {
+    "name": "rom-repository",
+    "classification": {
+      "primary": "persistence",
+      "secondary": null,
+      "sub_categories": [
+        "relational_orms"
+      ],
+      "confidence": 0.8
+    },
+    "role": {
+      "description": "Repository abstraction for rom-rb",
+      "agent_description": "Encapsulates ROM relation and command operations behind clean domain repository classes.",
+      "attaches_to": "persistence"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 4,
+      "coupling": 2,
+      "abstraction_leak": "high"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [
+      "dry-core",
+      "dry-initializer",
+      "rom-core"
+    ],
+    "description": "Repository abstraction for rom-rb",
+    "homepage": null,
+    "source_code_uri": null,
+    "context7_id": null,
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "rom-sql",
+    "classification": {
+      "primary": "persistence",
+      "secondary": null,
+      "sub_categories": [
+        "relational_orms"
+      ],
+      "confidence": 1.0
+    },
+    "role": {
+      "description": "SQL databases support for ROM",
+      "agent_description": "Maps relational SQL tables to ROM relations using Sequel underneath while keeping domain logic decoupled from SQL.",
+      "attaches_to": "persistence"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 4,
+      "coupling": 2,
+      "abstraction_leak": "high"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [
+      "dry-core",
+      "dry-types",
+      "rom",
+      "sequel"
+    ],
+    "description": "SQL databases support for ROM",
+    "homepage": null,
+    "source_code_uri": "https://github.com/hanakai-rb/rom-sql",
+    "context7_id": "/hanakai-rb/rom-sql",
+    "preferred": true,
+    "genai_uses": null
+  },
+  {
+    "name": "spellkit",
+    "classification": {
+      "primary": "core_extensions",
+      "secondary": null,
+      "sub_categories": [],
+      "confidence": 0.85
+    },
+    "role": {
+      "description": "Native Rust SymSpell implementation for fast typo correction with domain-specific term protection.",
+      "agent_description": "High-performance typo correction and fuzzy matching via Rust FFI (rb_sys) while protecting domain-specific terminology.",
+      "attaches_to": "core"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 3,
+      "coupling": 1,
+      "abstraction_leak": "medium"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": false,
+      "native_ext": false
+    },
+    "dependencies": [
+      "rb_sys"
+    ],
+    "description": "Native Rust SymSpell implementation for fast typo correction with domain-specific term protection.",
+    "homepage": "https://github.com/scientist-labs/spellkit",
+    "source_code_uri": "https://github.com/scientist-labs/spellkit",
+    "context7_id": "/scientist-labs/spellkit",
+    "preferred": true,
+    "genai_uses": "Preprocessing utility that corrects typos in user queries or corpora while protecting domain terms."
+  },
+  {
+    "name": "circuitbox",
+    "classification": {
+      "primary": "http_networking",
+      "secondary": null,
+      "sub_categories": [],
+      "confidence": 0.9
+    },
+    "role": {
+      "description": "A robust circuit breaker that manages failing external services.",
+      "agent_description": "Wraps outbound HTTP/external service calls to track failure rates, fail fast, and recover gracefully after cooldown.",
+      "attaches_to": "http"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 2,
+      "coupling": 1,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": false,
+      "native_ext": false
+    },
+    "dependencies": [],
+    "description": "A robust circuit breaker that manages failing external services.",
+    "homepage": "https://github.com/yammer/circuitbox",
+    "source_code_uri": "https://github.com/yammer/circuitbox",
+    "context7_id": "/yammer/circuitbox",
+    "preferred": true,
+    "genai_uses": "Adds circuit-breaker resilience around outbound LLM provider, vector DB, and tool API calls."
+  },
+  {
+    "name": "json-repair",
+    "classification": {
+      "primary": "document_parsing",
+      "secondary": null,
+      "sub_categories": [
+        "json_yaml_serialization"
+      ],
+      "confidence": 1.0
+    },
+    "role": {
+      "description": "Repairs broken JSON (missing quotes/commas, unclosed brackets, code fences, NDJSON, truncated docs).",
+      "agent_description": "Ruby port of jsonrepair for recovering valid JSON from malformed LLM outputs, APIs, or messy logs.",
+      "attaches_to": "document"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 2,
+      "coupling": 1,
+      "abstraction_leak": "low"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": true,
+      "native_ext": false
+    },
+    "dependencies": [],
+    "description": "Repairs broken JSON from LLMs, APIs, or logs into valid JSON.",
+    "homepage": null,
+    "source_code_uri": "https://github.com/sashazykov/json-repair-rb",
+    "context7_id": "/sashazykov/json-repair-rb",
+    "preferred": true,
+    "genai_uses": "Normalizes malformed or truncated LLM JSON output before structured parsing or tool execution."
+  },
+  {
+    "name": "phrasekit",
+    "classification": {
+      "primary": "text_search",
+      "secondary": null,
+      "sub_categories": [],
+      "confidence": 0.98
+    },
+    "role": {
+      "description": "High-performance phrase matching using Aho-Corasick automaton with Ruby bindings via Magnus.",
+      "agent_description": "Fast multi-pattern exact phrase search via Rust/Magnus Aho-Corasick automaton for NLP, keyword extraction, and log analysis.",
+      "attaches_to": "text"
+    },
+    "capabilities": [],
+    "risks": {
+      "invasiveness": 3,
+      "coupling": 1,
+      "abstraction_leak": "medium"
+    },
+    "signals": {
+      "rails": false,
+      "external_io": false,
+      "native_ext": false
+    },
+    "dependencies": [
+      "rb_sys"
+    ],
+    "description": "High-performance phrase matching using Aho-Corasick automaton with Ruby bindings via Magnus.",
+    "homepage": "https://github.com/scientist-labs/phrasekit",
+    "source_code_uri": "https://github.com/scientist-labs/phrasekit",
+    "context7_id": "/scientist-labs/phrasekit",
+    "preferred": true,
+    "genai_uses": "Fast multi-pattern keyword extraction, content filtering, and RAG document preprocessing."
+  }
+]
