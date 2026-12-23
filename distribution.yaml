@@ -1,5 +1,5 @@
 name: ruby-craft-profile
-version: 0.3.0
+version: 0.4.0
 description: "Two-workflow Ruby 3.x+ planning and engineering profile: Planning/Brainstorming by default (planner, devils-advocate, Plannotator gates) and explicit opt-in Implementation (implementer, optional cleaner/hardener/reviewer)"
 hermes_requires: ">=0.21.4"
 author: "b08x"

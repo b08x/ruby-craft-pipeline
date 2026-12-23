@@ -1,3 +1,24 @@
+## [0.4.0] - 2026-12-23
+
+### 💼 Other
+
+- Merge tag 'v0.3.0' into development
+
+Release version 0.3.0 v0.3.0
+- ♻️ refactor: consolidate design-pattern cards to kebab-case references
+- ✨ feat: add planning-by-default workflow with planner and devils-advocate
+- ✨ feat: add Antigravity plugin exporter and ruby-craft-workflow bundle
+- 📝 docs: document two-workflow setup and Antigravity plugin usage
+- 📝 docs: document Mistral Vibe plugin export workflow
+
+Add AGENTS.md and README.md documentation covering the two-workflow
+policy, teammate roster, hardener handoff write boundary, subagent
+report contract, and export commands for the ruby-craft Mistral Vibe
+plugin bundle.
+
+💘 Generated with Crush
+
+Assisted-by: Crush:nvidia/nemotron-3.5-super-vl:free
 ## [0.3.0] - 2026-12-22
 
 ### 💼 Other
