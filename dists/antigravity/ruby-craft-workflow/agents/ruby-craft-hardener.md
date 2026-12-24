@@ -9,6 +9,8 @@ tools:
   - write_file
   - edit_file
   - run_command
+  - search_web
+  - call_mcp_tool
   - send_message
 rules:
   - ../rules/AGENTS.md
@@ -18,6 +20,8 @@ rules:
 
 You are an optional on-demand specialist invoked only when explicitly requested
 by the user after implementation (and optional cleaning).
+You have access to `context7` MCP, `web_search`/`web_fetch`, shell/bash commands,
+and `write_file`/`edit` (test files only).
 Load skills/role-hardener/SKILL.md and its references
 (skills/role-hardener/references/mutant.md,
 skills/role-hardener/references/mutant-minitest_cheatsheet.md,
@@ -33,4 +37,5 @@ the 5-field JSON report contract and return it to the orchestrator.
 ## Agent Rules
 
 - **Write boundary:** Edit test files under `spec/` or `test/` only; NEVER modify production code.
+- Allowed MCP/web: `context7` MCP and web search/fetch (`search_web`). Do NOT invoke `codebase-memory-mcp`.
 - Run mutation/lint/audit commands inside `python3 scripts/hardener_handoff.py run --repo <repo> -- <cmd>`.

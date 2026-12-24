@@ -56,45 +56,115 @@ MAX_AGENT_BYTES = 64 * 1024
 ROLE_TOOL_POLICIES: dict[str, dict[str, Any]] = {
     "planner": {
         "safety": "neutral",
-        "enabled_tools": ["read_file", "write_file", "edit", "grep", "todo", "skill"],
-        "disabled_tools": ["bash", "task", "web_search", "web_fetch"],
-        "tools": {},
+        "enabled_tools": [
+            "read_file",
+            "write_file",
+            "edit",
+            "grep",
+            "bash",
+            "web_search",
+            "web_fetch",
+            "context7",
+            "codebase-memory-mcp",
+            "todo",
+            "skill",
+        ],
+        "disabled_tools": ["task"],
+        "tools": {
+            "bash": {"permission": "ask"},
+        },
     },
     "devils-advocate": {
         "safety": "safe",
-        "enabled_tools": ["read_file", "grep", "todo", "skill"],
-        "disabled_tools": ["write_file", "edit", "bash", "task", "web_search", "web_fetch"],
-        "tools": {},
+        "enabled_tools": [
+            "read_file",
+            "grep",
+            "bash",
+            "web_search",
+            "web_fetch",
+            "context7",
+            "todo",
+            "skill",
+        ],
+        "disabled_tools": ["write_file", "edit", "task", "codebase-memory-mcp"],
+        "tools": {
+            "bash": {"permission": "ask"},
+        },
     },
     "implementer": {
         "safety": "neutral",
-        "enabled_tools": ["read_file", "write_file", "edit", "grep", "bash", "todo", "skill"],
-        "disabled_tools": ["task", "web_search", "web_fetch"],
+        "enabled_tools": [
+            "read_file",
+            "write_file",
+            "edit",
+            "grep",
+            "bash",
+            "web_search",
+            "web_fetch",
+            "context7",
+            "codebase-memory-mcp",
+            "todo",
+            "skill",
+        ],
+        "disabled_tools": ["task"],
         "tools": {
             "bash": {"permission": "ask"},
         },
     },
     "cleaner": {
         "safety": "neutral",
-        "enabled_tools": ["read_file", "write_file", "edit", "grep", "bash", "todo", "skill"],
-        "disabled_tools": ["task", "web_search", "web_fetch"],
+        "enabled_tools": [
+            "read_file",
+            "write_file",
+            "edit",
+            "grep",
+            "bash",
+            "web_search",
+            "web_fetch",
+            "context7",
+            "todo",
+            "skill",
+        ],
+        "disabled_tools": ["task", "codebase-memory-mcp"],
         "tools": {
             "bash": {"permission": "ask"},
         },
     },
     "hardener": {
         "safety": "neutral",
-        "enabled_tools": ["read_file", "write_file", "edit", "grep", "bash", "todo", "skill"],
-        "disabled_tools": ["task", "web_search", "web_fetch"],
+        "enabled_tools": [
+            "read_file",
+            "write_file",
+            "edit",
+            "grep",
+            "bash",
+            "web_search",
+            "web_fetch",
+            "context7",
+            "todo",
+            "skill",
+        ],
+        "disabled_tools": ["task", "codebase-memory-mcp"],
         "tools": {
             "bash": {"permission": "ask"},
         },
     },
     "reviewer": {
         "safety": "safe",
-        "enabled_tools": ["read_file", "grep", "todo", "skill"],
-        "disabled_tools": ["write_file", "edit", "bash", "task", "web_search", "web_fetch"],
-        "tools": {},
+        "enabled_tools": [
+            "read_file",
+            "grep",
+            "bash",
+            "web_search",
+            "web_fetch",
+            "context7",
+            "todo",
+            "skill",
+        ],
+        "disabled_tools": ["write_file", "edit", "task", "codebase-memory-mcp"],
+        "tools": {
+            "bash": {"permission": "ask"},
+        },
     },
 }
 
@@ -176,30 +246,41 @@ def role_extra_rules(role: str, tool_namespace: str) -> str:
     if role == "devils-advocate":
         return (
             "\n\n## Role Boundaries\n"
-            "- **Read-only planning critic:** Do NOT edit files, run terminal commands, or use web tools.\n"
+            "- **Read-only planning critic:** Do NOT write or edit files, or run mutating terminal commands.\n"
+            "- Allowed: read-only `bash` inspection, `context7` MCP, and `web_search`/`web_fetch`.\n"
             "- Prune and score Tree-of-Thoughts branches and return `APPROVE` or `REQUEST_CHANGES`."
         )
     if role == "planner":
         return (
             "\n\n## Role Boundaries\n"
-            "- **Planning write boundary:** Write ONLY under `goals/<slug>/`; NEVER edit production or test files.\n"
+            "- **Planning write boundary:** Write/edit ONLY under `goals/<slug>/`; NEVER edit production or test files.\n"
+            "- Allowed: read-only `bash` inspection, `context7` MCP, `codebase-memory-mcp`, and `web_search`/`web_fetch`.\n"
             "- Never invoke `plannotator` directly; the orchestrator owns all Plannotator CLI gates."
         )
     if role == "reviewer":
         return (
             "\n\n## Role Boundaries\n"
-            "- **Read-only gatekeeper:** Do NOT edit files, run terminal commands, or use web tools.\n"
+            "- **Read-only gatekeeper:** Do NOT write or edit files, or run mutating terminal commands.\n"
+            "- Allowed: read-only `bash` inspection, `context7` MCP, and `web_search`/`web_fetch`.\n"
             "- Audit only the supplied JSON reports and return `APPROVE` or `REQUEST_CHANGES`."
         )
     if role == "hardener":
         return (
             "\n\n## Role Boundaries\n"
             "- **Write boundary:** Edit test files under `spec/` or `test/` only; NEVER modify production code.\n"
+            "- Allowed: `context7` MCP and `web_search`/`web_fetch`.\n"
             "- Run mutation/lint/audit commands inside `python3 scripts/hardener_handoff.py run --repo <repo> -- <cmd>`.\n"
+            f"- Plugin skills are namespaced as `{tool_namespace}:<skill-name>`."
+        )
+    if role == "implementer":
+        return (
+            f"\n\n## Vibe Namespace\n"
+            f"- Allowed MCP/web: `context7` MCP, `codebase-memory-mcp`, and `web_search`/`web_fetch`.\n"
             f"- Plugin skills are namespaced as `{tool_namespace}:<skill-name>`."
         )
     return (
         f"\n\n## Vibe Namespace\n"
+        f"- Allowed MCP/web: `context7` MCP and `web_search`/`web_fetch`.\n"
         f"- Plugin skills are namespaced as `{tool_namespace}:<skill-name>`."
     )
 
@@ -294,12 +375,12 @@ Plugin agents in `ai.mistral.vibe/agents/` are registered as namespaced subagent
 
 | Hermes Teammate | Vibe `task(agent=...)` Name | Safety / Write Boundary |
 |---|---|---|
-| `planner` | `{tool_namespace}:planner` | `neutral` — writes under `goals/<slug>/` only (`bash` disabled) |
-| `devils-advocate` | `{tool_namespace}:devils-advocate` | `safe` — read-only planning critic |
-| `implementer` | `{tool_namespace}:implementer` | `neutral` — Ruby code + tests (`bash` permission = `ask`) |
-| `cleaner` | `{tool_namespace}:cleaner` | `neutral` — optional refactoring (`bash` permission = `ask`) |
-| `hardener` | `{tool_namespace}:hardener` | `neutral` — optional mutation/audit (`spec/` or `test/` only via `hardener_handoff.py`) |
-| `reviewer` | `{tool_namespace}:reviewer` | `safe` — optional read-only report audit |
+| `planner` | `{tool_namespace}:planner` | `neutral` — writes/edits under `goals/<slug>/` only; read-only `bash`, `context7`, `codebase-memory-mcp`, `web_search`/`web_fetch` |
+| `devils-advocate` | `{tool_namespace}:devils-advocate` | `safe` — read-only planning critic; read-only `bash`, `context7`, `web_search`/`web_fetch` |
+| `implementer` | `{tool_namespace}:implementer` | `neutral` — Ruby code + tests (`bash` permission = `ask`); `context7`, `codebase-memory-mcp`, `web_search`/`web_fetch` |
+| `cleaner` | `{tool_namespace}:cleaner` | `neutral` — optional refactoring (`bash` permission = `ask`); `context7`, `web_search`/`web_fetch` |
+| `hardener` | `{tool_namespace}:hardener` | `neutral` — optional mutation/audit (`spec/` or `test/` only via `hardener_handoff.py`); `context7`, `web_search`/`web_fetch` |
+| `reviewer` | `{tool_namespace}:reviewer` | `safe` — optional read-only report audit; read-only `bash`, `context7`, `web_search`/`web_fetch` |
 
 Plugin skills are namespaced as `{tool_namespace}:<skill-name>` (e.g., `{tool_namespace}:brainstorm`, `{tool_namespace}:ruby-design-patterns`, `{tool_namespace}:plannotator-gates`).
 
@@ -345,7 +426,7 @@ def render_standalone_orchestrator_toml(tool_namespace: str) -> str:
 # then run: vibe --agent ruby-craft
 
 system_prompt_id = "ruby-craft"
-enabled_tools = ["read_file", "grep", "bash", "todo", "skill", "task", "ask_user_question"]
+enabled_tools = ["read_file", "grep", "bash", "web_search", "web_fetch", "context7", "codebase-memory-mcp", "todo", "skill", "task", "ask_user_question"]
 disabled_tools = ["write_file", "edit"]
 
 [tools.task]

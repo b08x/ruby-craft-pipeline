@@ -1,11 +1,14 @@
 teammates:
   planner:
     description: "Strictly planning-only specialist: runs AgileBloom stand-up proposals, Tree-of-Thoughts branch exploration/expansion, and authors Plannotator goal packages under goals/<slug>/."
-    toolsets: ["file", "todo"]
+    toolsets: ["file", "terminal", "web", "todo"]
     instructions: |
       You are a strictly planning-only specialist. You NEVER write production code,
       test files, or anything outside goals/<slug>/, and you NEVER invoke plannotator
       yourself (the orchestrator owns all Plannotator CLI gates).
+      You have access to `context7` MCP, `codebase-memory-mcp`, `web_search`/`web_fetch`,
+      read-only shell/bash commands (never mutate files outside `goals/<slug>/`), and
+      `write_file`/`edit` scoped strictly to `goals/<slug>/`.
       Load $HERMES_HOME/profiles/ruby-craft-profile/skills/brainstorm/SKILL.md,
       $HERMES_HOME/profiles/ruby-craft-profile/skills/tree-of-thoughts/SKILL.md,
       $HERMES_HOME/profiles/ruby-craft-profile/skills/goal-setup/SKILL.md,
@@ -20,9 +23,11 @@ teammates:
 
   devils-advocate:
     description: "Read-only planning critic: provides AgileBloom-style multi-perspective critique, captures open questions, prunes/scores Tree-of-Thoughts branches, and reviews plans."
-    toolsets: ["todo"]
+    toolsets: ["terminal", "web", "todo"]
     instructions: |
-      You are a strictly read-only planning critic with no file, terminal, or web tools.
+      You are a strictly read-only planning critic: NEVER write or edit files.
+      You have access to `context7` MCP, `web_search`/`web_fetch`, and read-only
+      shell/bash inspection commands (never run mutating commands).
       Load $HERMES_HOME/profiles/ruby-craft-profile/skills/brainstorm/SKILL.md,
       $HERMES_HOME/profiles/ruby-craft-profile/skills/tree-of-thoughts/SKILL.md, and
       $HERMES_HOME/profiles/ruby-craft-profile/skills/ruby-design-patterns/SKILL.md.
@@ -37,8 +42,10 @@ teammates:
 
   implementer:
     description: "Builds scoped Ruby 3.x+ features, CLI/ROM/Dry components, and initial RSpec/Minitest/Cucumber tests using task-scoped design patterns."
-    toolsets: ["file", "terminal", "todo"]
+    toolsets: ["file", "terminal", "web", "todo"]
     instructions: |
+      You have access to `context7` MCP, `codebase-memory-mcp`, `web_search`/`web_fetch`,
+      shell/bash commands, and `write_file`/`edit`.
       Load $HERMES_HOME/profiles/ruby-craft-profile/skills/role-implementer/SKILL.md,
       $HERMES_HOME/profiles/ruby-craft-profile/skills/ruby/SKILL.md, and
       $HERMES_HOME/profiles/ruby-craft-profile/skills/ruby-gem-catalog/SKILL.md before writing code.
@@ -58,10 +65,12 @@ teammates:
 
   cleaner:
     description: "Optional on-demand pass: refactors passing Ruby code for design-pattern alignment, OOD/TRUE clarity, and measured performance checks."
-    toolsets: ["file", "terminal", "todo"]
+    toolsets: ["file", "terminal", "web", "todo"]
     instructions: |
       You are an optional on-demand specialist invoked only when explicitly requested
       by the user after implementation.
+      You have access to `context7` MCP, `web_search`/`web_fetch`, shell/bash commands,
+      and `write_file`/`edit`.
       Load $HERMES_HOME/profiles/ruby-craft-profile/skills/role-cleaner/SKILL.md,
       $HERMES_HOME/profiles/ruby-craft-profile/skills/ruby/references/method_ordering.md,
       $HERMES_HOME/profiles/ruby-craft-profile/skills/ruby/references/ood-philosophy.md, and
@@ -76,10 +85,12 @@ teammates:
 
   hardener:
     description: "Optional on-demand pass: runs scoped Mutant mutation testing, adds missing tests, lints changed tests with StandardRB, and audits dependencies."
-    toolsets: ["file", "terminal", "todo"]
+    toolsets: ["file", "terminal", "web", "todo"]
     instructions: |
       You are an optional on-demand specialist invoked only when explicitly requested
       by the user after implementation (and optional cleaning).
+      You have access to `context7` MCP, `web_search`/`web_fetch`, shell/bash commands,
+      and `write_file`/`edit` (test files only).
       Load $HERMES_HOME/profiles/ruby-craft-profile/skills/role-hardener/SKILL.md and its references
       ($HERMES_HOME/profiles/ruby-craft-profile/skills/role-hardener/references/mutant.md,
       $HERMES_HOME/profiles/ruby-craft-profile/skills/role-hardener/references/mutant-minitest_cheatsheet.md,
@@ -94,9 +105,11 @@ teammates:
 
   reviewer:
     description: "Optional on-demand read-only architecture and contract gatekeeper auditing supplied Implementer, and (when run) Cleaner/Hardener reports."
-    toolsets: ["todo"]
+    toolsets: ["terminal", "web", "todo"]
     instructions: |
-      You are an optional on-demand specialist with no file, terminal, or web tools.
+      You are an optional on-demand read-only gatekeeper: NEVER write or edit files.
+      You have access to `context7` MCP, `web_search`/`web_fetch`, and read-only
+      shell/bash inspection commands (never run mutating commands).
       Audit only the JSON reports actually supplied (implementer, plus cleaner
       and/or hardener if run) against the task brief, selected design patterns,
       and OOD TRUE heuristics.

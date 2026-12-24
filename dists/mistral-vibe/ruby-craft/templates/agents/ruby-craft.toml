@@ -1,0 +1,15 @@
+# Standalone user-level agent template for Mistral Vibe.
+# NOT auto-loaded from the plugin — copy to ~/.vibe/agents/ruby-craft.toml
+# and copy templates/prompts/ruby-craft.md to ~/.vibe/prompts/ruby-craft.md,
+# then run: vibe --agent ruby-craft
+
+system_prompt_id = "ruby-craft"
+enabled_tools = ["read_file", "grep", "bash", "web_search", "web_fetch", "context7", "codebase-memory-mcp", "todo", "skill", "task", "ask_user_question"]
+disabled_tools = ["write_file", "edit"]
+
+[tools.task]
+permission = "always"
+allowlist = ["rubyCraft:planner", "rubyCraft:devils-advocate", "rubyCraft:implementer", "rubyCraft:cleaner", "rubyCraft:hardener", "rubyCraft:reviewer"]
+
+[tools.bash]
+permission = "ask"

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ruby-craft",
+  "version": "0.4.0",
+  "description": "Two-workflow Ruby 3.x+ planning and engineering profile: Planning/Brainstorming by default (planner, devils-advocate, Plannotator gates) and explicit opt-in Implementation (implementer, optional cleaner/hardener/reviewer)",
+  "license": "MIT",
+  "keywords": [
+    "ruby",
+    "design-patterns",
+    "planning",
+    "multi-agent"
+  ],
+  "extensions": {
+    "ai.mistral.vibe": {
+      "schemaVersion": 1,
+      "displayName": "Ruby Craft",
+      "toolNamespace": "rubyCraft"
+    }
+  },
+  "author": {
+    "name": "b08x"
+  }
+}

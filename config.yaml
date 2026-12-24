@@ -1,8 +1,9 @@
-# Disables inherited MCP toolsets so narrow roles (especially reviewer) cannot
-# regain write or network tools from the parent session, and externalizes the
-# roster to teammates.yaml.
+# Enables inherited MCP toolsets so teammates can access context7 (all roles)
+# and codebase-memory-mcp (orchestrator, planner, implementer). Role write
+# boundaries are enforced by instructions and the bwrap sandbox for hardener.
+# Externalizes the roster to teammates.yaml.
 delegation:
-  inherit_mcp_toolsets: false
+  inherit_mcp_toolsets: true
 
 plugins:
   enabled:

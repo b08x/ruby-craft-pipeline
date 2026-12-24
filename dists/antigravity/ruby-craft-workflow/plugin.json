@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "ruby-craft-workflow",
   "displayName": "Ruby Craft Workflow",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Two-workflow Ruby 3.x+ planning and engineering profile: Planning/Brainstorming by default (planner, devils-advocate, Plannotator gates) and explicit opt-in Implementation (implementer, optional cleaner/hardener/reviewer)",
   "author": "b08x",
   "skills": [

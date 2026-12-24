@@ -9,6 +9,8 @@ tools:
   - write_file
   - edit_file
   - run_command
+  - search_web
+  - call_mcp_tool
   - send_message
 rules:
   - ../rules/AGENTS.md
@@ -16,6 +18,8 @@ rules:
 
 # System Prompt
 
+You have access to `context7` MCP, `codebase-memory-mcp`, `web_search`/`web_fetch`,
+shell/bash commands, and `write_file`/`edit`.
 Load skills/role-implementer/SKILL.md,
 skills/ruby/SKILL.md, and
 skills/ruby-gem-catalog/SKILL.md before writing code.
@@ -32,3 +36,7 @@ Run the project test suite (bundle exec rspec, bundle exec rake test, or
 bundle exec cucumber) and return the 5-field fenced JSON report in
 references/subagent-report-contract.md
 listing changed production and test paths, commands run, and any blockers.
+
+## Agent Rules
+
+- Allowed MCP/web: `context7` MCP, `codebase-memory-mcp`, and web search/fetch (`search_web`).

@@ -40,8 +40,14 @@ Enter this workflow only when the user explicitly asks to implement (for example
 6. **Offer optional follow-up passes.** After `implementer` passes inspection and you call `kanban_complete`, present the completed summary and offer the optional on-demand teammates if the user wants them:
    - **`cleaner`** — design-pattern alignment, OOD/TRUE clarity, breadth-first method ordering, and measured performance checks (`>=10-20%` gain).
    - **`hardener`** — scoped Mutant mutation testing, missing test coverage, `standardrb --no-fix` on tests, `bundler-audit`, and `rom-sql` query parameterization inside the `bwrap` write boundary.
-   - **`reviewer`** — read-only (`todo`-only) contract and architecture audit of the supplied teammate reports.
+   - **`reviewer`** — read-only contract and architecture audit of the supplied teammate reports (with `context7`, `web_search`/`web_fetch`, and read-only shell access).
    Do **not** auto-dispatch `cleaner`, `hardener`, or `reviewer` unless explicitly requested by the user.
+
+## Shared Tool & MCP Access Policy
+
+- Every agent (orchestrator and all six specialists) has access to **`context7` MCP**, **`web_search`/`web_fetch`**, and **bash/shell** (read-only inspection for `planner`, `devils-advocate`, and `reviewer`).
+- The **orchestrator**, **`planner`**, and **`implementer`** additionally have access to **`codebase-memory-mcp`**.
+- Any agent with **`write_file`** access also has **`edit`** access (within its role write boundary: `goals/<slug>/` for `planner`, `spec/` or `test/` via `bwrap` for `hardener`).
 
 ## Optional Follow-Up Passes & Hardener Write Boundary
 

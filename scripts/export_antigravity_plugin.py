@@ -115,11 +115,12 @@ agents:
 
 def subagent_tools_for(role: str, toolsets: list[str]) -> list[str]:
     """Return explicit Antigravity tool permissions for a subagent role."""
+    shared = ["read_file", "run_command", "search_web", "call_mcp_tool", "send_message"]
     if role == "planner":
-        return ["read_file", "write_file", "edit_file", "send_message"]
-    if role in {"devils-advocate", "reviewer"} or toolsets == ["todo"]:
-        return ["read_file", "send_message"]
-    return ["read_file", "write_file", "edit_file", "run_command", "send_message"]
+        return ["read_file", "write_file", "edit_file", "run_command", "search_web", "call_mcp_tool", "send_message"]
+    if role in {"devils-advocate", "reviewer"}:
+        return shared
+    return ["read_file", "write_file", "edit_file", "run_command", "search_web", "call_mcp_tool", "send_message"]
 
 
 def render_subagent(
@@ -137,26 +138,42 @@ def render_subagent(
     if role == "devils-advocate":
         extra_rules = (
             "\n## Agent Rules\n\n"
-            "- **Read-only planning critic:** Do NOT edit files, run terminal commands, or use web tools.\n"
+            "- **Read-only planning critic:** Do NOT write or edit files, or run mutating terminal commands.\n"
+            "- Allowed: read-only shell inspection via `run_command`, `context7` MCP, and web search/fetch (`search_web`).\n"
+            "- Do NOT invoke `codebase-memory-mcp`.\n"
             "- Prune and score Tree-of-Thoughts branches and return `APPROVE` or `REQUEST_CHANGES`.\n"
         )
     elif role == "planner":
         extra_rules = (
             "\n## Agent Rules\n\n"
-            "- **Planning write boundary:** Write ONLY under `goals/<slug>/`; NEVER edit production or test files.\n"
+            "- **Planning write boundary:** Write/edit ONLY under `goals/<slug>/`; NEVER edit production or test files.\n"
+            "- Allowed: read-only shell inspection via `run_command`, `context7` MCP, `codebase-memory-mcp`, and web search/fetch (`search_web`).\n"
             "- Never invoke `plannotator` directly; the orchestrator owns all Plannotator CLI gates.\n"
         )
-    elif role == "reviewer" or toolsets == ["todo"]:
+    elif role == "reviewer":
         extra_rules = (
             "\n## Agent Rules\n\n"
-            "- **Read-only gatekeeper:** Do NOT edit files, run terminal commands, or use web tools.\n"
+            "- **Read-only gatekeeper:** Do NOT write or edit files, or run mutating terminal commands.\n"
+            "- Allowed: read-only shell inspection via `run_command`, `context7` MCP, and web search/fetch (`search_web`).\n"
+            "- Do NOT invoke `codebase-memory-mcp`.\n"
             "- Audit only the supplied JSON reports and return `APPROVE` or `REQUEST_CHANGES`.\n"
+        )
+    elif role == "implementer":
+        extra_rules = (
+            "\n## Agent Rules\n\n"
+            "- Allowed MCP/web: `context7` MCP, `codebase-memory-mcp`, and web search/fetch (`search_web`).\n"
         )
     elif role == "hardener":
         extra_rules = (
             "\n## Agent Rules\n\n"
             "- **Write boundary:** Edit test files under `spec/` or `test/` only; NEVER modify production code.\n"
+            "- Allowed MCP/web: `context7` MCP and web search/fetch (`search_web`). Do NOT invoke `codebase-memory-mcp`.\n"
             "- Run mutation/lint/audit commands inside `python3 scripts/hardener_handoff.py run --repo <repo> -- <cmd>`.\n"
+        )
+    elif role == "cleaner":
+        extra_rules = (
+            "\n## Agent Rules\n\n"
+            "- Allowed MCP/web: `context7` MCP and web search/fetch (`search_web`). Do NOT invoke `codebase-memory-mcp`.\n"
         )
 
     tools = subagent_tools_for(role, toolsets)
@@ -248,7 +265,8 @@ def render_rules_agents_md() -> str:
 3. **Design-Pattern Scoping:** Never bulk-load `references/design-patterns/`. Select 1–2 relevant `<pattern>.md` cards during task scoping and pass only those paths to `ruby-craft-implementer`.
 4. **5-Field Report Contract:** Every specialist must end its response with the fenced JSON block defined in `references/subagent-report-contract.md` (`status`, `summary`, `artifacts`, `findings`, `risks`) using repo-relative POSIX paths.
 5. **Hardener Write Boundary:** Before invoking `ruby-craft-hardener`, route `IMPLEMENT.json` (and `CLEAN.json` if run) via `python3 scripts/hardener_handoff.py route`, and execute all hardener commands inside `python3 scripts/hardener_handoff.py run --repo <repo> -- <cmd>` (Linux `bwrap`, fail-closed).
-6. **Reviewer Isolation:** `ruby-craft-reviewer` and `ruby-craft-devils-advocate` are strictly read-only and must never edit files or execute terminal/web tools.
+6. **Reviewer & Critic Isolation:** `ruby-craft-reviewer` and `ruby-craft-devils-advocate` are strictly read-only for files (no `write_file`/`edit_file` and no mutating shell commands), while having access to read-only shell inspection, `context7` MCP, and web search/fetch.
+7. **Shared MCP & Tool Policy:** Every agent has access to `context7` MCP, web search/fetch, and bash/shell (read-only for `planner`, `devils-advocate`, and `reviewer`). Only the orchestrator, `ruby-craft-planner`, and `ruby-craft-implementer` use `codebase-memory-mcp`. Any agent with `write_file` access also has `edit_file`/`edit` access.
 """
 
 

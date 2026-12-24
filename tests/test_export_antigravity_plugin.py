@@ -72,13 +72,21 @@ class ExportAntigravityPluginTests(unittest.TestCase):
                 encoding="utf-8"
             )
             self.assertIn("Read-only gatekeeper", reviewer_text)
+            self.assertNotIn("- write_file", reviewer_text)
+            self.assertNotIn("- edit_file", reviewer_text)
+            self.assertIn("- run_command", reviewer_text)
+            self.assertIn("- search_web", reviewer_text)
+            self.assertIn("- call_mcp_tool", reviewer_text)
 
             da_text = (out_dir / "agents" / "ruby-craft-devils-advocate.md").read_text(
                 encoding="utf-8"
             )
             self.assertIn("Read-only planning critic", da_text)
             self.assertNotIn("- write_file", da_text)
-            self.assertNotIn("- run_command", da_text)
+            self.assertNotIn("- edit_file", da_text)
+            self.assertIn("- run_command", da_text)
+            self.assertIn("- search_web", da_text)
+            self.assertIn("- call_mcp_tool", da_text)
 
             planner_text = (out_dir / "agents" / "ruby-craft-planner.md").read_text(
                 encoding="utf-8"
@@ -86,11 +94,17 @@ class ExportAntigravityPluginTests(unittest.TestCase):
             self.assertIn("Planning write boundary", planner_text)
             self.assertIn("- write_file", planner_text)
             self.assertIn("- edit_file", planner_text)
+            self.assertIn("- run_command", planner_text)
+            self.assertIn("- search_web", planner_text)
+            self.assertIn("- call_mcp_tool", planner_text)
+            self.assertIn("codebase-memory-mcp", planner_text)
 
             orchestrator_text = (out_dir / "agents" / "ruby-craft-workflow.md").read_text(
                 encoding="utf-8"
             )
             self.assertIn("run_workflow", orchestrator_text)
+            self.assertIn("codebase-memory-mcp", orchestrator_text)
+            self.assertIn("context7", orchestrator_text)
 
     def test_fails_closed_when_source_is_missing_teammates(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
