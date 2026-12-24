@@ -49,6 +49,20 @@ Enter this workflow only when the user explicitly asks to implement (for example
 - The **orchestrator**, **`planner`**, and **`implementer`** additionally have access to **`codebase-memory-mcp`**.
 - Any agent with **`write_file`** access also has **`edit`** access (within its role write boundary: `goals/<slug>/` for `planner`, `spec/` or `test/` via `bwrap` for `hardener`).
 
+## Orchestrator Inspection, Partial Delivery & Mid-Flight Rethinks
+
+1. **Inspection checklist before accepting a brief (`goals/<slug>/ledger.md`):**
+   - Verify changed paths stay within the brief's allowed paths (or an explicitly recorded budget exception / scope amendment).
+   - Re-run the brief's focused check first-hand; confirm numeric suite baselines and any committed-config `sha256` cleanliness oracle (rotate the oracle explicitly when a brief intentionally edits that config).
+   - For deletion briefs, run `check_index_coverage` via `codebase-memory-mcp` over candidate paths and consumers **before** dispatching.
+   - Append the brief outcome, carried flags, scope amendments, and retry-budget usage to `goals/<slug>/ledger.md`.
+2. **Partial delivery & stop-condition re-briefing:**
+   - When `implementer` hits a legitimate stop condition (e.g., an unowned dependency file or sequencing conflict) after delivering a verified, green safe subset, accept the subset as `ACCEPTED PARTIAL` without burning a defect retry.
+   - Route the blocked remainder to a split brief (`NNNb`/`NNNc`), reorder dependent briefs in `index.md`, or insert a bounded repair brief (`NNNr`) for pre-existing/test-infrastructure defects before resuming.
+3. **Mid-flight architecture rethink & handoffs:**
+   - When pausing to rethink architecture mid-pipeline, record a stop point in `ledger.md` (and `goals/<slug>/handoff.md` if resuming in a fresh session) capturing HEAD/branch, active baselines, cleanliness oracles, and any interrupted checks.
+   - Re-run Workflow 1 (`planner` ↔ `devils-advocate` + gates) for the revised scope under a rethink record subdirectory, retain accepted prior briefs, re-home interrupted checks into the new brief that supersedes them, and mark replaced briefs `SUPERSEDED — do not dispatch` in `index.md`.
+
 ## Optional Follow-Up Passes & Hardener Write Boundary
 
 Run `cleaner`, `hardener`, or `reviewer` only when the user explicitly requests them (either upfront or after `implementer` completes). If the user explicitly requests a multi-step sequence upfront, you may link those requested phases with `teammate_chain` or dispatch them sequentially with `teammate_assign`.

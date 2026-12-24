@@ -43,11 +43,19 @@ Classify only by exit code and the decision record:
 
 ## Records & Status Flips
 
-After every gate, append a row to `goals/<slug>/ledger.md`:
+After every planning gate, append a row to the planning gate table in `goals/<slug>/ledger.md`:
 
 ```markdown
 | Date | Gate | Target | Decision | Feedback summary |
 ```
+
+During **Implementation**, continue appending structured task entries to `goals/<slug>/ledger.md` as the **execution ledger** so future sessions and orchestrator inspections share a single source of truth:
+
+- **Outcome & verification:** brief ID, `ACCEPTED` / `ACCEPTED PARTIAL` / `BLOCKED`, attempt number, and first-hand commands the orchestrator re-ran.
+- **Baselines & cleanliness oracles:** numeric suite baselines (e.g., `spec 563/0`, `features 45/45`) and `sha256` cleanliness oracles for committed config files; rotate explicitly when a brief intentionally changes them.
+- **Carried flags & scope amendments:** cross-brief follow-ups (e.g., stale references owned by a later brief) and authorized scope amendments.
+- **Retry budget:** track retries used per brief (stop-condition discoveries and re-briefed subsets do not burn defect retries).
+- **Stop points & architecture decisions:** pause state, active branch/HEAD, re-homed checks, and links to any `handoff.md` or rethink planning record.
 
 Task brief `status` in `goals/<slug>/tasks/*.md` frontmatter advances only after `plan` and `brief-index` gates approve (`draft` -> `ready`). Only the orchestrator flips task status.
 

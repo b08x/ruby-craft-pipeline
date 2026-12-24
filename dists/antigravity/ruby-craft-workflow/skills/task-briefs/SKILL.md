@@ -13,6 +13,8 @@ You (`planner`) distill planned work into small, single-outcome task briefs writ
 
 - `goals/<slug>/tasks/index.md` — dependency-ordered index of all briefs with acceptance coverage (target of the Plannotator `brief-index` gate).
 - `goals/<slug>/tasks/NNN-<short-name>.<type>.md` — one brief per file, where `NNN` is a stable two- or three-digit sequence number, `<short-name>` is a lowercase hyphenated short title (3–5 words), and `<type>` is `feature|bug|refactor|test|docs|chore|ci`.
+- **Split briefs (`NNNb` / `NNNc`):** When a brief is blocked mid-flight by a dependency or scope boundary, split the remainder into a sibling brief suffixed `b`, `c`, etc., and cross-note both briefs and `index.md`.
+- **Repair briefs (`NNNr`):** When regression checks uncover a pre-existing or test-infrastructure defect blocking later briefs, insert a bounded repair brief suffixed `r` (e.g., `02r-fix-tui-config-clobber.bug.md`) before resuming dependent briefs.
 
 ## Brief format
 
@@ -50,6 +52,12 @@ Missing dependency, unclear contract, scope growth, or unrunnable checks returns
 ## Index format
 
 `index.md` lists every brief in dependency order with its `id`, `title`, allowed paths summary, covered `facts.md` IDs, and current `status`. Every accepted fact maps to at least one brief.
+
+Include these sections whenever applicable:
+
+- **Recorded budget exceptions:** list any brief exceeding the default `3 prod / 2 spec / 2 supporting` budget, its authorization status (pending vs. `AUTHORIZED`), rationale (e.g., pure `git mv`/`git rm`), and a fallback split plan.
+- **Deletion & graph coverage prerequisite:** before dispatching any brief that deletes classes, modules, or files, record that the orchestrator must run `check_index_coverage` (via `codebase-memory-mcp`) over the candidate paths and consumers (or note manual source census if unindexed).
+- **Superseded briefs:** when a mid-flight rethink replaces pending briefs, keep pointers mapping each superseded brief to its replacement and mark it `do not dispatch`.
 
 ## Rules
 
